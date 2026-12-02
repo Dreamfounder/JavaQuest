@@ -74,7 +74,7 @@ function touchStudy() {
   P.lastStudy = key;
   save();
 }
-function isJava8(l) { return !l.since && !l.classic; }
+function isJava8(l) { return !l.since && !l.classic && !l.tutorial; }
 function java8Remaining() {
   return lessons.filter(l => isJava8(l) && !P.completed.includes(l.id)).length;
 }
@@ -238,10 +238,10 @@ function outputMatches(expected, actual) {
   const relax = s => s.replace(/[ \t]*([,;:!?，；：！？])[ \t]*/g, '$1');
   return relax(a) === relax(e);
 }
-function callExpression(invoke) {
+function callExpression(invoke, prefix = 'Main') {
   const e = String(invoke || '').trim();
-  if (/^new\s/.test(e) || /^[A-Z][A-Za-z0-9_$]*\./.test(e) || /^Main\./.test(e)) return e;
-  return 'Main.' + e;
+  if (/^new\s/.test(e) || /^[A-Z][A-Za-z0-9_$]*\./.test(e) || /^Main\./.test(e) || /^Solution\./.test(e)) return e;
+  return prefix + '.' + e;
 }
 function callHarness(code, calls) {
   const body = (calls || []).map((c, i) =>
@@ -337,6 +337,88 @@ async function runJavaWasmTask(task, code, stdin) {
     tests: [{name: '输出测试', passed, expected: expected == null ? '' : normalizeOutput(expected),
       actual: normalizeOutput(actual), message: passed ? '' : '输出与预期不一致', note: ''}]};
 }
+function remoteCallHarness(code, calls) {
+  let solution = javaWasmSource(code, 'output').source;
+  solution = solution.replace(/\bclass\s+Main\b/g, 'class Solution')
+                     .replace(/\bMain\./g, 'Solution.');
+  const body = (calls || []).map((c, i) =>
+    `        System.out.println("__JQ${i}__" + show(${callExpression(c.invoke, 'Solution')}));`).join('\n');
+  return `import java.util.*;
+
+${solution}
+
+public class Main {
+    static String show(Object o) {
+        if (o == null) return "null";
+        if (o instanceof int[]) return Arrays.toString((int[]) o);
+        if (o instanceof long[]) return Arrays.toString((long[]) o);
+        if (o instanceof double[]) return Arrays.toString((double[]) o);
+        if (o instanceof boolean[]) return Arrays.toString((boolean[]) o);
+        if (o instanceof char[]) return Arrays.toString((char[]) o);
+        if (o instanceof Object[]) return Arrays.deepToString((Object[]) o);
+        return String.valueOf(o);
+    }
+    public static void main(String[] args) {
+${body}
+    }
+}
+`;
+}
+async function runRemoteTask(task, code, stdin) {
+  const calls = task.calls || [];
+  const isCalls = (task.mode || 'output') === 'calls';
+  const source = isCalls ? remoteCallHarness(code, calls) : javaWasmSource(code, 'output').source;
+  setStatus('正在使用云端 Java 运行器…');
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), 20000);
+  let response;
+  try {
+    response = await fetch('https://emkc.org/api/v2/piston/execute', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        language: 'java',
+        version: '15.0.2',
+        files: [{name: 'Main.java', content: source}],
+        stdin: stdin || task.stdin || ''
+      }),
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(timerId);
+  }
+  if (!response.ok) throw new Error('云端 Java 运行器返回 HTTP ' + response.status);
+  const data = await response.json();
+  const compile = data.compile || {};
+  const run = data.run || {};
+  const stdout = run.stdout || '';
+  const stderr = (compile.stderr || '') + (run.stderr || '');
+  if (compile.code && compile.code !== 0) {
+    return {compiled: false, passed: false, output: stdout, error: stderr,
+      compileMessage: stderr || '编译失败', tests: []};
+  }
+  if (isCalls) {
+    const values = {};
+    stdout.split('\n').forEach(line => {
+      const m = /^__JQ(\d+)__(.*)$/.exec(line);
+      if (m) values[Number(m[1])] = m[2];
+    });
+    const tests = calls.map((c, i) => {
+      const actual = values[i] == null ? '' : values[i];
+      return {name: c.name || ('调用 ' + c.invoke), passed: outputMatches(c.expect, actual),
+        expected: c.expect || '', actual, message: '', note: ''};
+    });
+    setStatus('云端 Java 运行器已连接', true);
+    return {compiled: true, passed: tests.every(t => t.passed), output: stdout,
+      error: stderr, compileMessage: '', tests};
+  }
+  const expected = task.expected == null ? null : task.expected;
+  const passed = !run.code && outputMatches(expected, stdout);
+  setStatus('云端 Java 运行器已连接', true);
+  return {compiled: true, passed, output: stdout, error: stderr, compileMessage: '',
+    tests: [{name: '输出测试', passed, expected: expected == null ? '' : normalizeOutput(expected),
+      actual: normalizeOutput(stdout), message: passed ? '' : '输出与预期不一致', note: ''}]};
+}
 async function jarUrl() {
   if (window.JavaQuestJarBase64) {
     if (!window.__jqJarBlobUrl) {
@@ -351,7 +433,17 @@ async function jarUrl() {
   return '/app' + base + 'javaquest-runtime.jar';
 }
 async function runTask(task, code, stdin = '') {
-  return runJavaWasmTask(task, code, stdin);
+  // Always try the local compiler first. Only use the small remote runner when
+  // the browser cannot load/start WasmGC or the local compiler assets fail.
+  try {
+    return await runJavaWasmTask(task, code, stdin);
+  } catch (localError) {
+    try {
+      return await runRemoteTask(task, code, stdin);
+    } catch (remoteError) {
+      throw new Error('本地运行失败：' + localError.message + '；云端运行失败：' + remoteError.message);
+    }
+  }
 }
 
 /* ---------------- data ---------------- */
@@ -361,7 +453,8 @@ function initData(l, s, j) {
   lessons = [];
   let lessonNo = 0;
   for (const ch of chapters) for (const les of ch.lessons) {
-    const item = Object.assign({}, les, {_chapter: ch, number: ++lessonNo});
+    const n = ++lessonNo;
+    const item = Object.assign({}, les, {_chapter: ch, number: les.tutorial ? (les.number || n) : n});
     lessons.push(item); lessonMap.set(les.id, item);
   }
   for (const st of s.stories) storyMap.set(st.id, st);
@@ -396,12 +489,15 @@ function renderHome() {
   const storyEndings = Object.values(P.storyEndings).reduce((n, a) => n + a.length, 0);
   const classicLessons = lessons.filter(l => l.classic);
   const classicDone = classicLessons.filter(l => P.completed.includes(l.id)).length;
+  const coreLessons = lessons.filter(l => !l.tutorial);
+  const tutorialLessons = lessons.filter(l => l.tutorial);
+  const tutorialDone = tutorialLessons.filter(l => P.completed.includes(l.id)).length;
   setStatus('离线课程 · 本地进度', false);
   app.innerHTML = `
   <section class="hero">
     <div class="eyebrow">JAVAQUEST · WEB EDITION</div>
     <h1>把 Java 学会，<span style="color:var(--accent)">再写进自己的故事。</span></h1>
-    <p>100 个教程关卡、30 个分支故事、84 关 Java 8 主线，外加一个自由编程工作台。代码在浏览器里运行，不依赖后端。</p>
+    <p>${coreLessons.length} 个核心关卡、${tutorialLessons.length} 道 WIX1002 Tutorial、30 个分支故事、84 关 Java 8 主线，外加自由编程工作台。</p>
     <div class="hero-stats">
       <div class="hero-stat"><strong>${done}</strong><span>已完成关卡</span></div>
       <div class="hero-stat"><strong>Lv.${level()}</strong><span>${P.xp} XP · 连击 x${P.combo}</span></div>
@@ -414,17 +510,17 @@ function renderHome() {
   <div class="mode-grid">
     <article class="card mode-card">
       <span class="pill green">闯关模式</span>
-      <h3>${lessons.length} 关，从 Hello World 到经典算法</h3>
+      <h3>${coreLessons.length} 关，从 Hello World 到经典算法</h3>
       <p>逐关讲解、示例、提示、自动测试；新增单独的“经典题单”章节。建议先走完 Java 8 主线。</p>
-      <div class="stat">${done} / ${lessons.length} 已完成 · ${chapters.length} 章</div>
+      <div class="stat">${done} / ${lessons.length} 已完成 · ${chapters.length} 章（含 Tutorial）</div>
       <div class="btn-row"><button class="btn" data-go="challenge">进入闯关 →</button></div>
     </article>
     <article class="card mode-card java8">
       <span class="pill green">Java 8 主线剧情</span>
-      <h3>星火协议：单线、唯一好结局</h3>
+      <h3>语法星图：单线、唯一好结局</h3>
       <p>从 Hello, World! 开始，按教程顺序走完 84 关 Java 8 内容。没有分支、没有坏结局，失败只会让你重试。</p>
-      <div class="stat">${P.java8} / 84 枚记忆碎片 · ${P.java8Done ? '星核已重启' : '等待修复'}</div>
-      <div class="btn-row"><button class="btn" data-go="java8">${P.java8Done ? '查看结局' : '进入星火协议'} →</button></div>
+      <div class="stat">${P.java8} / 84 枚语法碎片 · ${P.java8Done ? '星图已点亮' : '等待点亮'}</div>
+      <div class="btn-row"><button class="btn" data-go="java8">${P.java8Done ? '查看结局' : '进入语法星图'} →</button></div>
     </article>
     <article class="card mode-card">
       <span class="pill orange">经典题单</span>
@@ -432,6 +528,13 @@ function renderHome() {
       <p>FizzBuzz、二分查找、两数之和、有效括号、汉诺塔……单独成章，不混进 Java 8 主线。</p>
       <div class="stat">${classicDone} / ${classicLessons.length} 已完成 · 第 15 章</div>
       <div class="btn-row"><button class="btn orange" data-classic>进入经典题单 →</button></div>
+    </article>
+    <article class="card mode-card">
+      <span class="pill cyan">WIX1002 Tutorial</span>
+      <h3>7 个 Tutorial · ${tutorialLessons.length} 道编程题</h3>
+      <p>按 Tutorial 2–8 分区：Java 基础、选择、循环、数组、方法、文件、类。每题都有知识点、提示、参考答案和自动测试。</p>
+      <div class="stat">${tutorialDone} / ${tutorialLessons.length} 已完成 · 按 Tutorial 分组</div>
+      <div class="btn-row"><button class="btn cyan" data-go="tutorials">打开 Tutorial →</button></div>
     </article>
     <article class="card mode-card story">
       <span class="pill purple">剧情模式</span>
@@ -456,7 +559,7 @@ function renderHome() {
     <div class="game-box">
       <div class="game-row"><div class="ico">★</div><div class="grow"><b>冒险等级 Lv.${1 + Math.floor(P.xp / 100)}</b><span>${P.xp} XP · 完成关卡获得 XP</span></div><span class="pill gold">${P.xp} XP</span></div>
       <div class="game-row"><div class="ico">✓</div><div class="grow"><b>完成进度</b><span>${done} / ${lessons.length} 个教程关卡</span></div><span class="pill green">${lessons.length ? Math.round(done / lessons.length * 100) : 0}%</span></div>
-      <div class="game-row"><div class="ico">◈</div><div class="grow"><b>Java 8 主线</b><span>${P.java8} / 84 枚记忆碎片</span></div><span class="pill blue">${P.java8Done ? '完成' : '进行中'}</span></div>
+      <div class="game-row"><div class="ico">◈</div><div class="grow"><b>Java 8 主线</b><span>${P.java8} / 84 枚语法碎片</span></div><span class="pill blue">${P.java8Done ? '完成' : '进行中'}</span></div>
     </div>
     <div class="btn-row mt"><button class="btn ghost small" id="reset-progress">清空本地进度</button><span class="small dim">只清除当前浏览器的进度和代码，不会影响课程文件。</span></div>
   </div>`;
@@ -531,6 +634,7 @@ function renderChallenge() {
   <div id="chapters"></div>`;
   const wrap = document.getElementById('chapters');
   for (const ch of chapters) {
+    if (ch.tutorial) continue;
     if (onlyClassic && ch.id !== 'classics') continue;
     const visible = only8 ? ch.lessons.filter(isJava8) : ch.lessons;
     if (!visible.length) continue;
@@ -556,6 +660,40 @@ function renderChallenge() {
   const route = document.getElementById('route-java8');
   if (route) route.onclick = () => { const n = nextJava8(); if (n) openLesson(n.id); };
 }
+
+/* ---------------- WIX1002 Tutorial exercises ---------------- */
+function renderTutorials() {
+  setStatus('Tutorial · WIX1002 编程练习', false);
+  const tuts = chapters.filter(c => c.tutorial);
+  const all = tuts.reduce((n, c) => n + c.lessons.length, 0);
+  const done = tuts.reduce((n, c) => n + c.lessons.filter(l => P.completed.includes(l.id)).length, 0);
+  app.innerHTML = `
+  <div class="section-head">
+    <div><h2>WIX1002 Tutorial</h2><p>按 Tutorial 分区的编程练习，全部带提示、知识点和自动测试。</p></div>
+    <span class="pill cyan">${done} / ${all} 已完成</span>
+  </div>
+  <div class="card" style="padding:14px 16px;border-color:#28506a;background:#101f2b">
+    <div class="split"><span class="pill blue">使用方式</span><span class="small muted">先读“相关知识点”，再自己写；卡住时逐条点提示，最后才看答案。每题都是一个完整的 Main 程序。</span></div>
+  </div>
+  <div id="tutorial-sections"></div>`;
+  const wrap = document.getElementById('tutorial-sections');
+  for (const ch of tuts) {
+    const chDone = ch.lessons.filter(l => P.completed.includes(l.id)).length;
+    const section = document.createElement('section');
+    section.className = 'chapter tutorial-chapter';
+    section.innerHTML = `<div class="chapter-head"><div><h3>${esc(ch.title)}</h3><div class="small muted">${esc(ch.subtitle || '')}</div></div><span class="count">${chDone}/${ch.lessons.length}</span></div>
+      <div class="small dim" style="margin:-2px 0 8px">${esc(ch.topics || '')}</div><div class="lesson-list"></div>`;
+    const list = section.querySelector('.lesson-list');
+    for (const q of ch.lessons) {
+      const b = document.createElement('button');
+      b.className = 'lesson-row' + (P.completed.includes(q.id) ? ' done' : '');
+      b.innerHTML = `<span class="num">${esc(q.number || '')}</span><span class="dot"></span><span class="title">${esc(q.title)}<br><span class="small dim">${esc(q.subtitle || '')}</span></span><span class="meta">${'★'.repeat(Math.max(1, q.difficulty || 1))}</span>`;
+      b.onclick = () => openLesson(q.id);
+      list.appendChild(b);
+    }
+    wrap.appendChild(section);
+  }
+}
 function openLesson(id) {
   const lesson = lessonMap.get(id);
   if (!lesson) return;
@@ -579,8 +717,8 @@ function renderLesson() {
   setStatus('闯关模式 · ' + (l.since || 'Java 8'), false);
   app.innerHTML = `
   <article class="lesson-page">
-    <div class="crumb"><a href="#" data-go="challenge">← 返回关卡列表</a> · ${esc(l._chapter.title)}</div>
-    <div class="split"><h1>${esc(l.title)}</h1><span class="pill ${l.since ? 'blue' : 'green'}">${esc(l.since || 'Java 8')}</span></div>
+    <div class="crumb"><a href="#" data-go="${l._chapter?.tutorial ? 'tutorials' : 'challenge'}">← ${l._chapter?.tutorial ? '返回 Tutorial' : '返回关卡列表'}</a> · ${esc(l._chapter.title)}</div>
+    <div class="split"><h1>${esc(l.title)}</h1><span class="pill ${l.tutorial ? 'cyan' : l.since ? 'blue' : 'green'}">${esc(l.tutorial ? 'Tutorial' : l.since || 'Java 8')}</span></div>
     <div class="subtitle">${esc(l.subtitle || '')} · ${'★'.repeat(Math.max(1, l.difficulty || 1))} · 约 ${l.minutes || 10} 分钟</div>
     <div class="lesson-layout">
       <div class="lesson-copy">
@@ -588,6 +726,7 @@ function renderLesson() {
         <div class="block plain"><h3>大白话</h3><div>${nl(l.plain)}</div></div>
         ${l.example ? `<div class="block example"><h3>示例代码</h3><pre>${esc(l.example)}</pre>${l.exampleOutput ? `<p class="small dim" style="margin-top:8px">输出：${esc(l.exampleOutput)}</p>` : ''}</div>` : ''}
         <div class="block"><h3>知识点</h3><ul class="points">${(l.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+        ${l.related ? `<div class="block example"><h3>相关知识点</h3><div>${nl(l.related)}</div></div>` : ''}
         <div class="block task"><h3>本关任务</h3><div>${nl(l.task)}</div></div>
         ${l.extension ? `<div class="block extension"><h3>支线任务 · ${esc(l.extension.title || '')}</h3><p>${nl(l.extension.flavor || '')}</p><p><b>${nl(l.extension.prompt || '')}</b></p><div class="choices" id="ext-options">${l.extension.options.map((o, i) => `<button class="choice" data-ext="${i}">${String.fromCharCode(65 + i)}　${esc(o)}</button>`).join('')}</div><div id="ext-result" class="small muted mt"></div></div>` : ''}
         ${(l.hints || []).length ? `<div class="block"><h3>提示（点一次显示一条）</h3><div id="hints"></div><button class="btn ghost small mt-s" id="hint-btn">显示一条提示</button></div>` : ''}
@@ -1000,14 +1139,14 @@ function showStoryTree(story) {
 /* ---------------- Java 8 mainline ---------------- */
 function renderJava8() {
   const data = state.data.java8;
-  setStatus('Java 8 主线 · 星火协议', false);
+  setStatus('Java 8 主线 · 语法星图', false);
   const idx = Math.max(0, Math.min(data.stages.length, P.java8));
   if (idx >= data.stages.length) { renderJava8Ending(); return; }
   const stage = data.stages[idx];
   app.innerHTML = `<div class="crumb"><a href="#" data-go="home">← 返回首页</a> · Java 8 主线 · ${idx} / ${data.stages.length}</div>
-    <div class="split"><h1 style="margin:0">星火协议</h1><span class="pill green">单线 · 唯一好结局</span></div>
-    <div class="small dim mt-s">第 ${stage.number} 关 · ${esc(stage.chapter)}</div>
-    <div class="story-shell mt"><div id="j8-main"></div><aside class="story-side card"><div class="small dim">记忆碎片</div><div class="hero-stat"><strong>${idx} / ${data.stages.length}</strong><span>已修复</span></div><div class="small muted mt">${esc(stage.title)}</div><div class="btn-row mt"><button class="btn ghost small" id="j8-home">回首页</button></div></aside></div>`;
+    <div class="split"><h1 style="margin:0">语法星图</h1><span class="pill green">单线 · 唯一好结局</span></div>
+    <div class="small dim mt-s">第 ${stage.number} / ${data.stages.length} 颗星 · 第 ${stage.chapterNo} / ${new Set(data.stages.map(s => s.chapterNo)).size} 章 · ${esc(stage.chapter)}</div>
+    <div class="story-shell mt"><div id="j8-main"></div><aside class="story-side card"><div class="small dim">语法碎片</div><div class="hero-stat"><strong>${idx} / ${data.stages.length}</strong><span>已归位</span></div><div class="small muted mt">${esc(stage.title)}</div><div class="btn-row mt"><button class="btn ghost small" id="j8-home">回首页</button></div></aside></div>`;
   document.getElementById('j8-home').onclick = () => navigate('home');
   if (idx === 0 && !P.java8Prologue) {
     const main = document.getElementById('j8-main');
@@ -1030,10 +1169,25 @@ function renderJava8Task(stage) {
   }
   main.innerHTML = `<div class="card"><div class="split"><span class="pill orange">编程关</span><span class="small dim">${esc(stage.title)}</span></div>
     <div class="block task"><h3>任务</h3>${nl(stage.prompt)}</div>
+    ${(stage.points || []).length ? `<div class="block"><h3>本关知识点</h3><ul class="points">${stage.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+    ${stage.related ? `<div class="block example"><h3>相关知识点</h3><div>${nl(stage.related)}</div></div>` : ''}
+    ${(stage.hints || []).length ? `<div class="block" id="j8-hint-block"><h3>提示（点一次显示一条）</h3><div id="j8-hints"></div><button class="btn ghost small mt-s" id="j8-hint-btn">显示一条提示</button></div>` : ''}
     <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>Main.java · 不计时</span></div><textarea class="editor" id="j8-code">${esc(P.code['java8:' + stage.id] || stage.starter || '')}</textarea></div>
     <div class="btn-row mt-s"><button class="btn" id="j8-run">▶ 运行并修复</button><button class="btn ghost" id="j8-reset">重置</button></div><div id="j8-result"></div></div>`;
   loadEditor(document.getElementById('j8-code'), P.code['java8:' + stage.id] || stage.starter || '', 'java8:' + stage.id);
   document.getElementById('j8-reset').onclick = () => { if (activeCM) activeCM.setValue(stage.starter || ''); };
+  let hintIndex = 0;
+  const hintBtn = document.getElementById('j8-hint-btn');
+  if (hintBtn) {
+    hintBtn.onclick = () => {
+      if (hintIndex >= stage.hints.length) return;
+      const row = document.createElement('div');
+      row.className = 'small muted mt-s';
+      row.textContent = '· ' + stage.hints[hintIndex++];
+      document.getElementById('j8-hints').appendChild(row);
+      if (hintIndex >= stage.hints.length) hintBtn.disabled = true;
+    };
+  }
   const run = document.getElementById('j8-run');
   run.onclick = async () => {
     run.disabled = true; run.textContent = '运行中…';
@@ -1053,7 +1207,7 @@ function java8Pass() {
   addXP(10);
   save();
   if (P.java8 >= data.stages.length) { P.java8Done = true; save(); renderJava8Ending(); return; }
-  toast('记忆碎片已修复 · 星核亮度提升');
+  toast('语法碎片已修复 · 星图亮度提升');
   renderJava8();
 }
 function renderJava8Ending() {
@@ -1238,6 +1392,7 @@ function render() {
   switch (state.view) {
     case 'home': renderHome(); break;
     case 'challenge': renderChallenge(); break;
+    case 'tutorials': renderTutorials(); break;
     case 'lesson': renderLesson(); break;
     case 'stories': renderStories(); break;
     case 'story': renderStory(); break;
@@ -1252,7 +1407,7 @@ function render() {
     el.onclick = () => { state.chapterFilter = el.dataset.filter; renderChallenge(); };
   });
   document.querySelectorAll('[data-nav]').forEach(el => {
-    const map = {home:'home',challenge:'challenge',stories:'stories',java8:'java8',free:'free'};
+    const map = {home:'home',challenge:'challenge',tutorials:'tutorials',stories:'stories',java8:'java8',free:'free'};
     el.classList.toggle('active', map[el.dataset.nav] === state.view || (state.view === 'lesson' && el.dataset.nav === 'challenge'));
     el.onclick = e => { e.preventDefault(); navigate(map[el.dataset.nav]); };
   });

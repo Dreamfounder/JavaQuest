@@ -1,62 +1,62 @@
 {
   "id": "java8-main",
-  "title": "Java 8 主线 · 星火协议",
-  "subtitle": "八十四枚记忆碎片，一条故事线，一个好结局",
+  "title": "语法星图",
+  "subtitle": "单线剧情 · 唯一好结局 · 84 颗星",
   "prologue": [
     {
       "speaker": "旁白",
-      "text": "JVM 星核碎裂的那天，所有 Java 8 程序同时停在了第一行。十三座知识塔熄灭了十二座，最后一座只剩一行 Hello, World!。",
+      "text": "语法星图在一台废弃的终端里苏醒。屏幕上浮着 84 颗暗淡的星，每一颗都缺一行代码。",
       "portrait": "narrator"
     },
     {
-      "speaker": "阿灯",
-      "text": "我是阿灯，星核的导航员。这位是铁砧，负责把碎掉的程序重新焊起来。",
+      "speaker": "零",
+      "text": "你终于来了。我是零，上一版失败的编译器。这里曾经是一份完整的工程。",
       "portrait": "companion"
     },
     {
-      "speaker": "铁砧",
-      "text": "别把我写得那么粗鲁。我只是不喜欢半途而废的代码。",
-      "portrait": "companion2"
+      "speaker": "熵",
+      "text": "完整的工程？零，你连自己为什么被删除都不敢告诉他。",
+      "portrait": "villain"
     },
     {
       "speaker": "你",
-      "text": "我是谁？",
+      "text": "我不需要知道过去。我只需要知道下一行写什么。",
       "portrait": "hero"
     },
     {
-      "speaker": "阿灯",
-      "text": "你是最后一个还记得 Hello, World! 的人。走吧，从第一枚碎片开始。",
+      "speaker": "零",
+      "text": "那就从第一颗星开始。记住：报错不是敌人，沉默才是。",
       "portrait": "companion"
+    },
+    {
+      "speaker": "旁白",
+      "text": "你伸出手，第一颗星亮起。终端深处，有什么东西轻轻回了一声。",
+      "portrait": "narrator"
     }
   ],
   "ending": {
-    "title": "星核重启",
+    "title": "星图重新呼吸",
     "outcome": "good",
-    "text": "最后一枚碎片归位。JVM 星核重新亮起，十三座知识塔同时发出低鸣。空指针风暴散去，Java 8 的主线世界恢复了运行。",
+    "text": "最后一行代码落下时，整座星图没有爆炸，也没有掌声。它只是安静地亮着，像一台终于通过编译的旧机器。\n\n零站在光标旁边，第一次没有报错。它说，星图不是别人的工程，是你很久以前删掉的第一个项目；它是那个项目的编译器，也是唯一记得全部失败版本的人。\n\n“所以你才一直让我重试。”你说。\n\n“因为我想看看，”零说，“这一次会不会有人写到最后一页。”\n\n你没有删除星图。你把它留在终端里，让它继续运行。",
     "lines": [
       {
-        "speaker": "旁白",
-        "text": "八十四枚记忆碎片全部归位。星核的第一次心跳，从 Hello, World! 开始。",
-        "portrait": "narrator"
-      },
-      {
-        "speaker": "阿灯",
-        "text": "我们做到了。不是靠奇迹，是靠一行一行代码。",
+        "speaker": "零",
+        "text": "我不是失败的编译器。我只是还没等到一个愿意写到最后一页的人。",
         "portrait": "companion"
       },
       {
-        "speaker": "铁砧",
-        "text": "塔都亮了。连数据库区的地图也接回了主网。",
-        "portrait": "companion2"
+        "speaker": "熵",
+        "text": "……你们只是把空白填满了而已。",
+        "portrait": "villain"
       },
       {
         "speaker": "你",
-        "text": "Java 8 的主线，从现在开始继续运行。",
+        "text": "空白填满之后，就可以写下一行了。",
         "portrait": "hero"
       },
       {
         "speaker": "旁白",
-        "text": "星核重启成功。这是一个好结局，也是唯一的结局。",
+        "text": "终端里的光标闪了一下。第 85 颗星没有出现，但提示符还在等。",
         "portrait": "narrator"
       }
     ]
@@ -81,25 +81,37 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第1章 · Java 初体验。从第一行输出开始，建立写程序的手感",
+          "text": "【第 1 章 · 唤醒】终端没有风，只有散热风扇在转。屏幕上浮着 84 颗暗淡的星，每一颗都缺一行代码。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「Java 初体验」。把里面的程序接上，塔就会亮一层。",
-          "portrait": "companion"
-        },
-        {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Hello, World!」。你写，我盯住崩溃的边界。",
+          "speaker": "零",
+          "text": "我是零，上一版失败的编译器。你看到的不是星空，是一份被删除过很多次的工程。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "先让第一颗星亮起来。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 1 颗星：Hello, World!。让程序在控制台输出一行：Hello, World!（注意大小写、逗号和感叹号；逗号后的空格不影响判定）。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "输出语句的格式是 System.out.println(\"要输出的文字\");",
+        "注意 println 全部小写，String 的 S 大写；分号不能少。",
+        "完整写法：System.out.println(\"Hello, World!\");"
+      ],
+      "points": [
+        "class 与 main 方法",
+        "System.out.println",
+        "字符串用双引号",
+        "语句末尾的分号"
+      ],
+      "related": ""
     },
     {
       "id": "print",
@@ -119,16 +131,32 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「print 与 println」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "废弃终端 · 第 1 层 · 第 2 颗星：print 与 println。用一条 print 和一条 println，让控制台先输出 Java，再在下一行输出 Quest。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "别急着同情我。失败者最擅长的就是把失败讲成故事。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我不需要它完美，只需要它先运行。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "先 print(\"Java\")，它不会自动换行。",
+        "再调用一次 System.out.println(); 就能换行。",
+        "最后 println(\"Quest\")。"
+      ],
+      "points": [
+        "print 不换行",
+        "println 自动换行",
+        "转义字符 \\n"
+      ],
+      "related": ""
     },
     {
       "id": "comments",
@@ -148,16 +176,32 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「注释：写给人类看的说明」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "废弃终端 · 第 1 层 · 第 3 颗星：注释：写给人类看的说明。保留代码中的注释，让程序只输出一行：注释不会运行。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "你写下第一行，我就知道这次会不会不一样。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "报错就报错，至少它在说话。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "注释可以随便写，但不会变成输出。",
+        "真正负责输出的仍然是 System.out.println。",
+        "输出文字：注释不会运行"
+      ],
+      "points": [
+        "// 单行注释",
+        "/* */ 多行注释",
+        "注释不影响输出"
+      ],
+      "related": ""
     },
     {
       "id": "variables",
@@ -177,21 +221,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「变量：给数据起名字」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "废弃终端 · 第 1 层 · 第 4 颗星：变量：给数据起名字。声明名字和年龄两个变量，把年龄加 1，然后输出：小明 19。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "我是零，上一版失败的编译器。你看到的不是星空，是一份被删除过很多次的工程。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "先让第一颗星亮起来。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "重新赋值：age = age + 1; 或者 age++;",
+        "输出时用 + 把 name、一个空格字符串、age 拼起来。",
+        "System.out.println(name + \" \" + age);"
+      ],
+      "points": [
+        "变量声明",
+        "赋值与重新赋值",
+        "String 与 int",
+        "字符串拼接 +"
+      ],
+      "related": ""
     },
     {
       "id": "types",
@@ -211,16 +267,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「八种基本数据类型」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "废弃终端 · 第 1 层 · 第 5 颗星：八种基本数据类型。分别声明 byte、short、int、long、float、double、char、boolean 各一个变量，按示例格式输出。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "别急着同情我。失败者最擅长的就是把失败讲成故事。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我不需要它完美，只需要它先运行。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "每个变量都要先写类型，再写名字。",
+        "long 后面加 L，float 后面加 f，char 用单引号。",
+        "第一行输出 1 2 3 4，第二行输出 1.5 2.5 A true。"
+      ],
+      "points": [
+        "8 种基本类型",
+        "long 的 L 后缀",
+        "float 的 f 后缀",
+        "char 用单引号"
+      ],
+      "related": ""
     },
     {
       "id": "casting",
@@ -240,16 +313,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「类型转换」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "废弃终端 · 第 1 层 · 第 6 颗星：类型转换。把 int 转成 double，把 3.9 强转成 int，把字符 'A' 转成整数编码，输出：7.0 3 65。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "你写下第一行，我就知道这次会不会不一样。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "报错就报错，至少它在说话。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "double d = a; 会自动提升。",
+        "int b = (int) 3.9; 会得到 3。",
+        "int code = c; 会得到字符 A 的编码 65。"
+      ],
+      "points": [
+        "自动类型提升",
+        "强制类型转换",
+        "(int) 截断小数",
+        "char 与 int"
+      ],
+      "related": ""
     },
     {
       "id": "constants",
@@ -269,16 +359,42 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「常量与命名规范」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "废弃终端 · 第 1 层 · 第 7 颗星：常量与命名规范。声明常量 PI = 3.14 和 MAX_SCORE = 100，输出：3.14 100。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "我是零，上一版失败的编译器。你看到的不是星空，是一份被删除过很多次的工程。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "先让第一颗星亮起来。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "零",
+          "text": "你听见了吗？星图在叫我的旧名字。",
+          "portrait": "companion"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第一层恢复了微光。零没有说话，但屏幕右下角多了一个很小的光标，像在等你。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "语法：final 类型 名字 = 值;",
+        "常量名建议全大写：PI、MAX_SCORE。",
+        "输出时用 + 和空格连接两个常量。"
+      ],
+      "points": [
+        "final 常量",
+        "常量命名全大写",
+        "小驼峰与大驼峰"
+      ],
+      "related": ""
     },
     {
       "id": "arithmetic",
@@ -299,30 +415,42 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第2章 · 运算符与输入。让程序会算、会比、会听你说话",
+          "text": "【第 2 章 · 算术的风带】数字在这里被风吹得东倒西歪。加号粘着减号，除号在角落里发抖。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「运算符与输入」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "这里最容易骗人：整数除法会把小数直接丢掉。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「算术运算符」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "你们人类总以为数字是确定的。真可爱。",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把表达式拆开。",
           "portrait": "hero"
         },
         {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
+          "speaker": "旁白",
+          "text": "第 8 颗星：算术运算符。已知 a = 10、b = 3，依次输出它们的和、差、积、商、余数，用空格分隔。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "和是 a + b，差是 a - b，积是 a * b。",
+        "整数商是 a / b，余数是 a % b。",
+        "拼接多个值时，建议给每个算式加括号，避免 + 被当成字符串拼接。"
+      ],
+      "points": [
+        "+ - * / %",
+        "整数除法截断",
+        "运算优先级",
+        "括号"
+      ],
+      "related": ""
     },
     {
       "id": "increment",
@@ -342,16 +470,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「自增与自减」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数据风带 · 第 2 层 · 第 9 颗星：自增与自减。阅读并补全程序，输出 a、b、i 的值：5 7 7。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "运算符有优先级。别相信直觉，相信括号。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "精度不够，就换 double。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "i++ 把 5 赋给 a 后，i 变成 6。",
+        "++i 先把 i 变成 7，再把 7 赋给 b。",
+        "最后 i 也是 7，所以输出 5 7 7。"
+      ],
+      "points": [
+        "i++ 后置",
+        "++i 前置",
+        "副作用",
+        "表达式求值顺序"
+      ],
+      "related": ""
     },
     {
       "id": "assignment",
@@ -371,16 +516,32 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「赋值与复合赋值」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数据风带 · 第 2 层 · 第 10 颗星：赋值与复合赋值。从 x = 10 开始，依次执行 +=5、*=2、-=3、/=2，输出最终的 x。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "如果结果不对，先打印中间值。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让每个中间结果都可见。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "x += 5 之后是 15。",
+        "15 * 2 = 30，30 - 3 = 27。",
+        "27 / 2 是整数除法，结果是 13。"
+      ],
+      "points": [
+        "复合赋值",
+        "运算顺序",
+        "整数除法"
+      ],
+      "related": ""
     },
     {
       "id": "logic",
@@ -400,16 +561,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「比较与逻辑运算」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数据风带 · 第 2 层 · 第 11 颗星：比较与逻辑运算。age = 20、hasTicket = true。输出三个结果：能进场（age>=18 且 hasTicket）、有优惠（age<18 或 hasTicket）、没票（!hasTicket）。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "这里最容易骗人：整数除法会把小数直接丢掉。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把表达式拆开。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "“能进场”= age >= 18 && hasTicket。",
+        "“有优惠”= age < 18 || hasTicket。",
+        "“没票”= !hasTicket。"
+      ],
+      "points": [
+        "比较运算符",
+        "== 与 = 的区别",
+        "&& || !",
+        "短路求值"
+      ],
+      "related": ""
     },
     {
       "id": "bitwise",
@@ -429,21 +607,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「位运算」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数据风带 · 第 2 层 · 第 12 颗星：位运算。计算 5 & 3、5 | 3、5 ^ 3、~5、5 << 1、5 >> 1，用空格输出。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "运算符有优先级。别相信直觉，相信括号。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "精度不够，就换 double。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "5 的二进制是 0101，3 是 0011。",
+        "& 得到 0001，| 得到 0111，^ 得到 0110。",
+        "~5 是 -6；5 << 1 是 10；5 >> 1 是 2。"
+      ],
+      "points": [
+        "二进制",
+        "按位与/或/异或",
+        "取反",
+        "左移与右移"
+      ],
+      "related": ""
     },
     {
       "id": "ternary",
@@ -474,16 +664,32 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「三元运算符」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数据风带 · 第 2 层 · 第 13 颗星：三元运算符。实现 check(int n)：偶数返回“偶数”，奇数返回“奇数”。测试会调用 check(4) 和 check(7)。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "如果结果不对，先打印中间值。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让每个中间结果都可见。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "偶数的判断条件是 n % 2 == 0。",
+        "语法：条件 ? 真时的值 : 假时的值。",
+        "return n % 2 == 0 ? \"偶数\" : \"奇数\";"
+      ],
+      "points": [
+        "条件 ? A : B",
+        "返回 boolean 的表达式",
+        "与 if-else 的取舍"
+      ],
+      "related": ""
     },
     {
       "id": "scanner",
@@ -503,16 +709,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「控制台输入 Scanner」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数据风带 · 第 2 层 · 第 14 颗星：控制台输入 Scanner。读取一行中的姓名和年龄（用空格分隔），输出：你好, 小明! 明年你 19 岁。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "这里最容易骗人：整数除法会把小数直接丢掉。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把表达式拆开。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "风带安静下来。你第一次听见零笑了一声，很短，像一次成功的编译。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "姓名用 sc.next()，年龄用 sc.nextInt()。",
+        "输出时注意中文逗号、感叹号和句号的位置。",
+        "明年年龄是 age + 1，记得加括号。"
+      ],
+      "points": [
+        "new Scanner(System.in)",
+        "next 与 nextInt",
+        "import java.util.*",
+        "close"
+      ],
+      "related": ""
     },
     {
       "id": "if",
@@ -549,25 +777,37 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第3章 · 流程控制。让程序学会选择、重复和跳出",
+          "text": "【第 3 章 · 分岔轨道】轨道在前方分成无数条。每一条都写着 if、else、while，像一座没有地图的车站。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「流程控制」。把里面的程序接上，塔就会亮一层。",
-          "portrait": "companion"
-        },
-        {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「if 与 else」。你写，我盯住崩溃的边界。",
+          "speaker": "零",
+          "text": "条件不是命令，是问题。你问得越清楚，程序走得越稳。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "先画流程图，再写代码。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 15 颗星：if 与 else。实现 max(int a, int b)，返回较大的那个数。测试会调用 max(3,7) 和 max(9,2)。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "比较 a 和 b 的大小：a > b。",
+        "条件成立返回 a，否则返回 b。",
+        "两个 return 只会执行其中一个。"
+      ],
+      "points": [
+        "if (条件)",
+        "else",
+        "return 提前结束方法",
+        "比较两个数"
+      ],
+      "related": ""
     },
     {
       "id": "else-if",
@@ -613,21 +853,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「else if 多分支」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 16 颗星：else if 多分支。实现 grade(int score)：90 分及以上返回 A，80 分及以上返回 B，60 分及以上返回 C，其余返回 D。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "循环最怕没有出口。给每一轮一个能结束的理由。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我把边界条件单独测一遍。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "从高分往低分判断，顺序不能反。",
+        "90 及以上、80 及以上、60 及以上，最后 else。",
+        "注意 >= 和 > 的区别，90 分本身应该是 A。"
+      ],
+      "points": [
+        "else if 链",
+        "条件顺序",
+        "互斥分支",
+        "边界值"
+      ],
+      "related": ""
     },
     {
       "id": "switch",
@@ -663,16 +915,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「switch 多路分支」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 17 颗星：switch 多路分支。实现 dayName(int day)：1 返回“周一”，2 返回“周二”，3 返回“周三”，其他返回“未知”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "break 不是逃跑，是知道什么时候该停。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让循环自己证明它会停。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "switch (day) 后面跟大括号和 case。",
+        "每个 case 返回后就不需要 break 了，因为 return 已经离开方法。",
+        "别忘了 default 处理其他值。"
+      ],
+      "points": [
+        "switch / case",
+        "break 防止穿透",
+        "default",
+        "箭头 case"
+      ],
+      "related": ""
     },
     {
       "id": "for",
@@ -692,16 +961,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「for 循环」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 18 颗星：for 循环。用 for 循环计算 1 到 100 的和，并输出结果。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "条件不是命令，是问题。你问得越清楚，程序走得越稳。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "先画流程图，再写代码。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "循环变量从 1 开始，条件是 i <= 100。",
+        "每轮把 i 加到 sum 上：sum += i。",
+        "最后输出 sum，应该是 5050。"
+      ],
+      "points": [
+        "for 三段式",
+        "循环变量作用域",
+        "累加器",
+        "1 到 100"
+      ],
+      "related": ""
     },
     {
       "id": "while",
@@ -721,16 +1007,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「while 循环」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 19 颗星：while 循环。用 while 统计整数 12345 有多少位，输出 5。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "循环最怕没有出口。给每一轮一个能结束的理由。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我把边界条件单独测一遍。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "每除一次 10，就去掉最低位：12345 → 1234 → 123……",
+        "n > 0 时继续，每轮 count++。",
+        "别忘了 n /= 10，否则 n 不变会死循环。"
+      ],
+      "points": [
+        "while 条件",
+        "循环变量更新",
+        "整数除法 / 10",
+        "避免死循环"
+      ],
+      "related": ""
     },
     {
       "id": "do-while",
@@ -750,21 +1053,32 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「do-while 循环」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 20 颗星：do-while 循环。n 从 0 开始，用 do-while 让 n 至少加 1 次；即使条件是 n < 0，最后输出 1。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "break 不是逃跑，是知道什么时候该停。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让循环自己证明它会停。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "do 的大括号里先写 n++。",
+        "while (n < 0) 放在大括号后面，并且要加分号。",
+        "一开始 n=0，循环体执行后 n=1，条件不成立，退出。"
+      ],
+      "points": [
+        "do-while 至少执行一次",
+        "条件在末尾",
+        "与 while 的区别"
+      ],
+      "related": ""
     },
     {
       "id": "break-continue",
@@ -784,16 +1098,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「break 与 continue」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 21 颗星：break 与 continue。累加 1 到 10 中的偶数，但遇到 8 就停止。输出结果 20（2+4+6+8）。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "条件不是命令，是问题。你问得越清楚，程序走得越稳。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "先画流程图，再写代码。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "零",
+          "text": "第三层以前住着一个比我更早的编译器。它没有撑到最后。",
+          "portrait": "companion"
         }
-      ]
+      ],
+      "hints": [
+        "奇数判断：i % 2 != 0，跳过用 continue。",
+        "i > 8 时 break，注意 8 本身要加进去。",
+        "偶数 2、4、6、8 相加等于 20。"
+      ],
+      "points": [
+        "break",
+        "continue",
+        "循环中的 if",
+        "累加"
+      ],
+      "related": ""
     },
     {
       "id": "nested-loops",
@@ -813,16 +1149,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「嵌套循环」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 22 颗星：嵌套循环。用嵌套循环输出三行星星：第一行 1 个 *，第二行 2 个，第三行 3 个。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "循环最怕没有出口。给每一轮一个能结束的理由。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我把边界条件单独测一遍。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "外层 i 从 1 到 3，代表第几行。",
+        "内层 j 从 1 到 i，代表这一行打印几个星。",
+        "内层用 print，一行结束后用 println() 换行。"
+      ],
+      "points": [
+        "外层控制行",
+        "内层控制列",
+        "print 与 println 配合",
+        "循环次数"
+      ],
+      "related": ""
     },
     {
       "id": "multiplication-table",
@@ -842,16 +1195,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「综合：九九乘法表」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "控制枢纽 · 第 3 层 · 第 23 颗星：综合：九九乘法表。输出 1 到 5 的乘法表，每行一个换行，算式之间用一个空格分隔。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "break 不是逃跑，是知道什么时候该停。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让循环自己证明它会停。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "枢纽亮起绿灯。你回头看见零站在岔路口，没有跟上来，像是在确认你不会走丢。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "外层 i 从 1 到 5，表示行号。",
+        "内层 j 从 1 到 i，保证三角形形状。",
+        "每行结束调用 System.out.println(); 换行。"
+      ],
+      "points": [
+        "嵌套 for",
+        "字符串拼接",
+        "每行内层上界是 i",
+        "println 换行"
+      ],
+      "related": ""
     },
     {
       "id": "arrays",
@@ -872,30 +1247,42 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第4章 · 数组。把一串同类型数据排排坐",
+          "text": "【第 4 章 · 排列星群】无数个同名的星排成一行。它们共享一个名字，只靠下标区分彼此。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「数组」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "数组的长度是属性，不是方法。少一个括号，多一次报错。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「一维数组」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "它们看起来一样，其实每一个都可以替换。包括你。",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把每个下标写出来。",
           "portrait": "hero"
         },
         {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
+          "speaker": "旁白",
+          "text": "第 24 颗星：一维数组。创建数组 {5, 2, 9}，输出长度 3、第一个元素 5、最后一个元素 9。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "数组长度用 a.length，注意没有括号。",
+        "第一个元素是 a[0]，最后一个是 a[a.length - 1]。",
+        "输出格式：3 5 9。"
+      ],
+      "points": [
+        "数组声明与初始化",
+        "下标从 0 开始",
+        "length 属性",
+        "越界异常"
+      ],
+      "related": ""
     },
     {
       "id": "array-loop",
@@ -936,16 +1323,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「遍历数组与求最值」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数组墓场 · 第 4 层 · 第 25 颗星：遍历数组与求最值。实现 sum(int[] arr) 和 max(int[] arr)，分别返回数组元素之和与最大值。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "下标从 0 开始。越界不会提醒你，只会让程序突然消失。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "边界用 length - 1。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "sum 用一个变量从 0 开始累加。",
+        "max 先把 arr[0] 当作最大值。",
+        "遍历时如果 x > m，就把 m 更新成 x。"
+      ],
+      "points": [
+        "for-each",
+        "下标遍历",
+        "累加",
+        "打擂台求最大值"
+      ],
+      "related": ""
     },
     {
       "id": "array-2d",
@@ -965,16 +1369,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「二维数组」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数组墓场 · 第 4 层 · 第 26 颗星：二维数组。已知 scores = {{90,85},{88,92}}，输出所有元素之和 355，以及 scores[1][0] 的值 88。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "遍历时，先相信 length，再相信自己的记忆。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "二维数组要一层一层看。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "外层 for 取出每一行 int[] row。",
+        "内层 for 取出这一行的每个 int x。",
+        "scores[1][0] 是第二行第一个元素。"
+      ],
+      "points": [
+        "二维数组初始化",
+        "a[行][列]",
+        "行数与列数",
+        "嵌套遍历"
+      ],
+      "related": ""
     },
     {
       "id": "arrays-tools",
@@ -994,16 +1415,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Arrays 工具类」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数组墓场 · 第 4 层 · 第 27 颗星：Arrays 工具类。对 {3,1,2} 排序，输出排序后的内容和 2 的下标（1）。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "数组的长度是属性，不是方法。少一个括号，多一次报错。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把每个下标写出来。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "排序：Arrays.sort(a);",
+        "打印内容：Arrays.toString(a)。",
+        "排序后是 [1,2,3]，2 在下标 1。"
+      ],
+      "points": [
+        "Arrays.sort",
+        "Arrays.toString",
+        "Arrays.binarySearch",
+        "先排序再查找"
+      ],
+      "related": ""
     },
     {
       "id": "varargs",
@@ -1039,21 +1477,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「可变参数」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数组墓场 · 第 4 层 · 第 28 颗星：可变参数。实现 sum(int... nums)，返回所有参数的和。测试会调用 sum(1,2,3,4) 和 sum()。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "下标从 0 开始。越界不会提醒你，只会让程序突然消失。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "边界用 length - 1。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "nums 在方法里就是 int[]。",
+        "用 for-each 把每个数累加。",
+        "空参数时 nums 长度为 0，循环不执行，返回 0。"
+      ],
+      "points": [
+        "int... nums",
+        "可变参数是数组",
+        "必须是最后一个参数",
+        "空参数"
+      ],
+      "related": ""
     },
     {
       "id": "score-stats",
@@ -1079,16 +1529,38 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「综合：成绩统计」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "数组墓场 · 第 4 层 · 第 29 颗星：综合：成绩统计。实现 stats(int[] scores)，返回格式：最高:90 最低:60 平均:75.0。测试数组为 {60,80,90,70}。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "遍历时，先相信 length，再相信自己的记忆。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "二维数组要一层一层看。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "星群按顺序亮起。零在最后一颗星前停了很久，说：这里以前有 85 颗。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "用三个变量分别记录 sum、max、min。",
+        "平均分：double avg = (double) sum / scores.length;",
+        "返回字符串时注意冒号是英文冒号，空格位置要和题目一致。"
+      ],
+      "points": [
+        "数组遍历",
+        "最高最低",
+        "double 平均分",
+        "字符串拼接"
+      ],
+      "related": ""
     },
     {
       "id": "methods",
@@ -1120,25 +1592,37 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第5章 · 方法。把代码拆成可复用的小积木",
+          "text": "【第 5 章 · 光盒工坊】工坊里堆满了没有名字的零件。每台机器都有一个入口，一个出口，和一段被反复使用的光。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「方法」。把里面的程序接上，塔就会亮一层。",
-          "portrait": "companion"
-        },
-        {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「方法定义与调用」。你写，我盯住崩溃的边界。",
+          "speaker": "零",
+          "text": "方法的价值不是短，是可复用。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把重复的三行抽出来。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 30 颗星：方法定义与调用。实现 square(int n)，返回 n 的平方。测试会调用 square(5) 和 square(-3)。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "方法头已经给出：static int square(int n)。",
+        "平方就是 n * n。",
+        "用 return 把结果交回给调用者。"
+      ],
+      "points": [
+        "方法签名",
+        "return",
+        "形参与实参",
+        "static 方法"
+      ],
+      "related": ""
     },
     {
       "id": "params-return",
@@ -1169,16 +1653,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「参数与返回值」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "方法工坊 · 第 5 层 · 第 31 颗星：参数与返回值。实现 area(double r)，用 3.14 作为圆周率，返回圆面积。测试 r=2 时返回 12.56。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "参数是入口，返回值是出口。没有出口的方法只会空转。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "给方法一个清楚的名字。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "圆面积公式是 π × r × r。",
+        "题目指定 π 用 3.14。",
+        "返回类型是 double，直接 return 3.14 * r * r;"
+      ],
+      "points": [
+        "形参",
+        "实参",
+        "return 表达式",
+        "double 返回值"
+      ],
+      "related": ""
     },
     {
       "id": "overload",
@@ -1214,21 +1715,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「方法重载」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "方法工坊 · 第 5 层 · 第 32 颗星：方法重载。实现三个 add 重载：两个 int、三个 int、两个 double。测试会分别调用。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "递归要有终止条件，否则它会一直叫自己的名字。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让返回值替我说话。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "三个方法名字都叫 add，但参数列表不同。",
+        "两个 int 返回 int，三个 int 也返回 int。",
+        "两个 double 返回 double，注意 1.5 + 2.5 的结果是 4.0。"
+      ],
+      "points": [
+        "方法重载",
+        "参数列表不同",
+        "返回值不参与重载",
+        "自动匹配"
+      ],
+      "related": ""
     },
     {
       "id": "recursion",
@@ -1269,16 +1782,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「递归」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "方法工坊 · 第 5 层 · 第 33 颗星：递归。实现 factorial(int n) 和 fib(int n)，分别返回阶乘和斐波那契数列第 n 项。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "方法的价值不是短，是可复用。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先把重复的三行抽出来。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "阶乘的终止条件：n <= 1 时返回 1。",
+        "阶乘递归：n * factorial(n - 1)。",
+        "斐波那契：n <= 1 返回 n，否则 fib(n-1) + fib(n-2)。"
+      ],
+      "points": [
+        "终止条件",
+        "递归调用",
+        "问题规模缩小",
+        "栈溢出"
+      ],
+      "related": ""
     },
     {
       "id": "prime",
@@ -1319,16 +1849,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「方法练习：素数判断」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "方法工坊 · 第 5 层 · 第 34 颗星：方法练习：素数判断。实现 isPrime(int n)。测试会检查 2、9、13、1。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "参数是入口，返回值是出口。没有出口的方法只会空转。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "给方法一个清楚的名字。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "先处理 n < 2 的情况，直接返回 false。",
+        "从 i=2 开始试，条件可以写 i * i <= n。",
+        "一旦 n % i == 0，就说明不是素数，立即 return false。"
+      ],
+      "points": [
+        "素数定义",
+        "循环试除",
+        "提前 return",
+        "边界值 1"
+      ],
+      "related": ""
     },
     {
       "id": "calculator",
@@ -1379,16 +1926,43 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「综合：简易计算器」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "方法工坊 · 第 5 层 · 第 35 颗星：综合：简易计算器。实现 calc(int a, String op, int b)：支持 +、-、*、/；除数为 0 返回 0；未知运算符返回 -1。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "递归要有终止条件，否则它会一直叫自己的名字。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让返回值替我说话。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "熵",
+          "text": "你们修好的每一颗星，都会在删除时再死一次。",
+          "portrait": "villain"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第一台机器重新运转。零伸手碰了碰它的外壳，像在确认某种旧体温。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "字符串比较必须用 equals，不能用 ==。",
+        "依次判断 +、-、*、/。",
+        "除法前先判断 b == 0，除零返回 0；其他符号返回 -1。"
+      ],
+      "points": [
+        "字符串 equals",
+        "if-else 分发",
+        "除零保护",
+        "返回多个分支"
+      ],
+      "related": ""
     },
     {
       "id": "class-object",
@@ -1415,30 +1989,42 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第6章 · 面向对象基础。用类和对象描述真实世界",
+          "text": "【第 6 章 · 造物工坊】温室里漂浮着图纸。每一张图纸都能长出一个对象，但只有被 new 出来的那个才会呼吸。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「面向对象基础」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "类是图纸，对象是实体。不要把图纸当成房子。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「类与对象」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "对象会死，类不会。你猜谁更接近永恒？",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写最小的类。",
           "portrait": "hero"
         },
         {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
+          "speaker": "旁白",
+          "text": "第 36 颗星：类与对象。定义 Person 类：字段 name、age，构造方法给它们赋值，introduce() 返回“小明 18”。测试会用 new Person(\"小明\",18)。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "字段写在类里面、方法外面：String name; int age;",
+        "构造方法名必须和类名一样，没有返回值类型。",
+        "introduce 返回 name + \" \" + age。"
+      ],
+      "points": [
+        "class 模板",
+        "new 创建对象",
+        "字段",
+        "方法"
+      ],
+      "related": ""
     },
     {
       "id": "encapsulation",
@@ -1479,16 +2065,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「封装与 private」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 37 颗星：封装与 private。实现 Account：private balance；deposit(int) 只接受正数并返回余额；withdraw(int) 余额不足时返回当前余额；getBalance()。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "构造方法负责初始化，self 不是装饰，是身份。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让属性在构造方法里就位。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "deposit 里先判断 n > 0，再累加。",
+        "withdraw 要同时满足 n > 0 和 n <= balance。",
+        "两个方法都返回最新的 balance。"
+      ],
+      "points": [
+        "private",
+        "public 方法",
+        "数据校验",
+        "getter"
+      ],
+      "related": ""
     },
     {
       "id": "constructor",
@@ -1519,16 +2122,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「构造方法」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 38 颗星：构造方法。实现 Point：无参构造调用 this(0,0)，有参构造保存 x、y，show() 返回“x,y”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "封装不是隐藏，是约定谁能碰什么。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "给对象一个能介绍自己的方法。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "无参构造里写 this(0, 0); 调用另一个构造。",
+        "有参构造用 this.x = x; 区分字段和参数。",
+        "注意构造方法没有 void，也不写返回类型。"
+      ],
+      "points": [
+        "构造方法名与类名相同",
+        "没有返回值类型",
+        "构造方法重载",
+        "this(...) 委托"
+      ],
+      "related": ""
     },
     {
       "id": "this",
@@ -1559,16 +2179,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「this 关键字」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 39 颗星：this 关键字。实现 Student：字段 name、score；betterThan(Student other) 用 this.score 和 other.score 比较。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "类是图纸，对象是实体。不要把图纸当成房子。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写最小的类。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "构造方法里写 this.name = name; this.score = score;",
+        "betterThan 里比较 this.score 和 other.score。",
+        "返回一个 boolean 表达式即可。"
+      ],
+      "points": [
+        "this 指向当前对象",
+        "解决字段与参数同名",
+        "this 调用方法",
+        "对象比较"
+      ],
+      "related": ""
     },
     {
       "id": "static",
@@ -1588,21 +2225,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「static 静态成员」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 40 颗星：static 静态成员。实现 Counter：static count；每 new 一个对象 count 加 1；static getCount() 返回总数。main 里创建两个对象后输出 2。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "构造方法负责初始化，self 不是装饰，是身份。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让属性在构造方法里就位。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "count 已经声明为 static，所有 Counter 对象共享。",
+        "构造方法里写 count++。",
+        "main 里输出 Counter.getCount()。"
+      ],
+      "points": [
+        "static 字段共享",
+        "static 方法",
+        "类名调用",
+        "静态上下文"
+      ],
+      "related": ""
     },
     {
       "id": "inheritance",
@@ -1633,16 +2282,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「继承」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 41 颗星：继承。定义 Animal(name, sound()) 和 Dog extends Animal，Dog 构造时用 super(name)，sound() 返回“Woof”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "封装不是隐藏，是约定谁能碰什么。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "给对象一个能介绍自己的方法。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "Dog 的构造方法第一行写 super(name);。",
+        "Dog 自动拥有 name 字段，不需要重复声明。",
+        "重写 sound() 返回 Woof。"
+      ],
+      "points": [
+        "extends",
+        "父类字段与方法",
+        "super(...)",
+        "单继承"
+      ],
+      "related": ""
     },
     {
       "id": "override",
@@ -1668,16 +2334,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「方法重写」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 42 颗星：方法重写。Shape.area() 返回 0，describe() 返回“Shape ”+area()；Circle 重写 area() 返回 3.14*r*r。测试 Circle(2).describe()。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "类是图纸，对象是实体。不要把图纸当成房子。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写最小的类。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "Circle 里写 double area() { ... }。",
+        "area 内部返回 3.14 * r * r。",
+        "describe() 里调用 area()，会动态找到 Circle 的版本。"
+      ],
+      "points": [
+        "方法重写",
+        "同签名",
+        "@Override",
+        "动态绑定"
+      ],
+      "related": ""
     },
     {
       "id": "polymorphism",
@@ -1697,16 +2380,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「多态」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 43 颗星：多态。定义 Animal、Dog、Cat；用 Animal[] 存放一只狗和一只猫，循环输出它们的 sound()。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "构造方法负责初始化，self 不是装饰，是身份。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让属性在构造方法里就位。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "Animal[] zoo 可以装 Dog 和 Cat 对象。",
+        "for (Animal a : zoo) 每次拿到一个父类引用。",
+        "调用 a.sound() 时，会执行实际对象的重写版本。"
+      ],
+      "points": [
+        "父类引用指向子类",
+        "动态绑定",
+        "数组多态",
+        "统一接口"
+      ],
+      "related": ""
     },
     {
       "id": "library",
@@ -1726,21 +2426,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「综合：迷你图书管理」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "对象温室 · 第 6 层 · 第 44 颗星：综合：迷你图书管理。实现 Book(title, price)、Library.add(Book)、Library.find(String)、Library.count()；main 添加两本书并输出数量与 Java 书价格。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "封装不是隐藏，是约定谁能碰什么。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "给对象一个能介绍自己的方法。",
           "portrait": "hero"
         },
         {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
+          "speaker": "旁白",
+          "text": "第一个对象睁开眼。它叫了一声零的名字，零却退后了一步。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "add 里把书放进 books[count]，然后 count++。",
+        "find 遍历 0 到 count-1，用 title.equals 比较书名。",
+        "main 里依次添加两本书，再输出 lib.count() 和 lib.find(\"Java\").price。"
+      ],
+      "points": [
+        "类的协作",
+        "对象数组",
+        "封装",
+        "按条件查找"
+      ],
+      "related": ""
     },
     {
       "id": "abstract",
@@ -1767,25 +2484,37 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第7章 · 面向对象进阶。抽象、接口、枚举与记录类",
+          "text": "【第 7 章 · 继承星桥】回廊两侧挂着同一家族的画像。子类站在父类的肩上，越走越高，也越走越像。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「面向对象进阶」。把里面的程序接上，塔就会亮一层。",
-          "portrait": "companion"
-        },
-        {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「抽象类」。你写，我盯住崩溃的边界。",
+          "speaker": "零",
+          "text": "继承不是复制，是建立关系。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先找共同行为。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 45 颗星：抽象类。抽象类 Shape 有抽象方法 area() 和普通方法 describe()；Square 继承并实现 area()。测试 Square(2).describe() 返回“面积:4.0”。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "Square 必须提供 area() 的具体实现。",
+        "area 返回 side * side。",
+        "describe 里调用 area() 时会用到 Square 的实现。"
+      ],
+      "points": [
+        "abstract class",
+        "抽象方法",
+        "子类必须实现",
+        "模板方法"
+      ],
+      "related": ""
     },
     {
       "id": "interface",
@@ -1811,16 +2540,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「接口」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星桥回廊 · 第 7 层 · 第 46 颗星：接口。定义 Greeter 接口和 ChineseGreeter 实现类，greet(name) 返回“你好, name”。测试 greet(\"Java\")。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "重写方法时，先确认父类到底承诺了什么。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把变化留给子类。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "实现接口的方法要写 public。",
+        "方法签名：public String greet(String name)。",
+        "返回 \"你好, \" + name。"
+      ],
+      "points": [
+        "interface",
+        "implements",
+        "接口方法默认 public",
+        "面向接口编程"
+      ],
+      "related": ""
     },
     {
       "id": "default-method",
@@ -1846,16 +2592,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「接口默认方法」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星桥回廊 · 第 7 层 · 第 47 颗星：接口默认方法。接口 Animal 有 name() 和 default hello()；Cat 实现 name() 返回“Cat”。测试 new Cat().hello() 返回“I am Cat”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "super 不是退路，是承认来处。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让父类只保留真正共享的部分。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "默认方法用 default 开头，带方法体。",
+        "hello 里拼接 \"I am \" + name()。",
+        "Cat 只需要实现 name()。"
+      ],
+      "points": [
+        "default 方法",
+        "接口演化",
+        "实现类可选重写",
+        "默认方法冲突"
+      ],
+      "related": ""
     },
     {
       "id": "anonymous",
@@ -1875,21 +2638,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「匿名内部类」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星桥回廊 · 第 7 层 · 第 48 颗星：匿名内部类。用匿名内部类实现 Greeter，让 greet(\"Java\") 返回“Hi Java”，并输出它。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "继承不是复制，是建立关系。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先找共同行为。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "在大括号里写 public String greet(String name)。",
+        "返回 \"Hi \" + name。",
+        "匿名类最后有一个分号：};"
+      ],
+      "points": [
+        "new 接口() { ... }",
+        "一次性实现",
+        "匿名类不能有构造方法",
+        "与 Lambda 的关系"
+      ],
+      "related": ""
     },
     {
       "id": "enum",
@@ -1925,16 +2700,39 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「枚举」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星桥回廊 · 第 7 层 · 第 49 颗星：枚举。定义 Color { RED, GREEN, BLUE }，测试 name()、ordinal() 和 values().length。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "重写方法时，先确认父类到底承诺了什么。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把变化留给子类。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "零",
+          "text": "我开始记起一些不属于这一版的代码。",
+          "portrait": "companion"
         }
-      ]
+      ],
+      "hints": [
+        "枚举常量之间用逗号分隔。",
+        "在 RED 后面补上 GREEN 和 BLUE。",
+        "name() 是方法，记得写括号；values() 返回数组，用 .length 取长度。"
+      ],
+      "points": [
+        "enum",
+        "name()",
+        "ordinal()",
+        "values()",
+        "valueOf()"
+      ],
+      "related": ""
     },
     {
       "id": "payment",
@@ -1954,16 +2752,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「综合：支付系统」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星桥回廊 · 第 7 层 · 第 50 颗星：综合：支付系统。定义 PayMethod 接口、Alipay 和 WeChat 实现；main 中用接口数组依次输出“支付宝:100”和“微信:100”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "super 不是退路，是承认来处。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让父类只保留真正共享的部分。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "星桥尽头有一扇门，门上刻着零的旧版本号。零说：别打开。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "Alipay 返回 \"支付宝:\" + amount。",
+        "WeChat 返回 \"微信:\" + amount。",
+        "main 里 for-each 遍历 PayMethod[]，每次 print 结果加空格。"
+      ],
+      "points": [
+        "接口数组",
+        "多态调用",
+        "开闭原则",
+        "字符串拼接"
+      ],
+      "related": ""
     },
     {
       "id": "string",
@@ -1995,25 +2815,42 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第8章 · 核心类库。String、集合、工具类，日常开发的主力",
+          "text": "【第 8 章 · 标准星库】图书馆没有管理员，只有一排排标准类。String、List、Map 在黑暗里发着稳定的光。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「核心类库」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "不要重写已经存在的轮子。先查标准库。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「String 常用方法」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "标准库也只是别人写好的偏见。",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先查方法签名。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 51 颗星：String 常用方法。实现 shout(String s)：去掉首尾空格、转大写，并在末尾加感叹号。测试 shout(\"  hello  \")。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "去掉首尾空格用 trim()。",
+        "转大写用 toUpperCase()。",
+        "最后拼接一个 \"!\"。"
+      ],
+      "points": [
+        "String 不可变",
+        "trim / toUpperCase",
+        "equals 与 ==",
+        "常用查找方法"
+      ],
+      "related": ""
     },
     {
       "id": "stringbuilder",
@@ -2044,21 +2881,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「StringBuilder」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 52 颗星：StringBuilder。实现 join(String[] words)：用 StringBuilder 把单词用“-”连接起来。测试 {\"a\",\"b\",\"c\"}。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "String 不可变，List 可变，Map 按键说话。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "用现成的容器，不手搓。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "遍历 words 数组。",
+        "不是第一个单词时，先 append(\"-\")。",
+        "每个单词都要 append 到 sb，最后 toString()。"
+      ],
+      "points": [
+        "StringBuilder",
+        "append",
+        "toString",
+        "循环拼接"
+      ],
+      "related": ""
     },
     {
       "id": "math",
@@ -2089,16 +2938,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Math 工具类」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 53 颗星：Math 工具类。实现 hypotenuse(double a, double b)，返回直角三角形斜边，使用 Math.sqrt。测试 3、4 返回 5.0。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "API 文档不是装饰，是地图。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把输入输出交给标准库。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "勾股定理：斜边 = √(a² + b²)。",
+        "平方可以写 a * a，或 Math.pow(a, 2)。",
+        "开方用 Math.sqrt。"
+      ],
+      "points": [
+        "Math.sqrt",
+        "Math.pow",
+        "Math.abs",
+        "static 调用"
+      ],
+      "related": ""
     },
     {
       "id": "wrapper",
@@ -2129,16 +2995,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「包装类与自动装箱」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 54 颗星：包装类与自动装箱。实现 parseAdd(String a, String b)，把两个字符串转成 int 后相加。测试 \"12\" 和 \"30\"。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "不要重写已经存在的轮子。先查标准库。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先查方法签名。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "字符串转 int 用 Integer.parseInt。",
+        "两个转换结果直接相加。",
+        "注意输入不是数字时会抛 NumberFormatException。"
+      ],
+      "points": [
+        "包装类",
+        "Integer.parseInt",
+        "自动装箱/拆箱",
+        "MAX_VALUE"
+      ],
+      "related": ""
     },
     {
       "id": "object-equals",
@@ -2174,16 +3057,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Object 与 equals/hashCode」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 55 颗星：Object 与 equals/hashCode。实现 Person.equals：姓名和年龄都相同返回 true；并重写 hashCode、toString。测试两个内容相同的 Person。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "String 不可变，List 可变，Map 按键说话。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "用现成的容器，不手搓。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "先用 instanceof 判断类型，再强转。",
+        "比较 name 用 equals，比较 age 用 ==。",
+        "hashCode 可以用 name.hashCode() * 31 + age。"
+      ],
+      "points": [
+        "Object 默认方法",
+        "重写 equals",
+        "重写 hashCode",
+        "toString"
+      ],
+      "related": ""
     },
     {
       "id": "arraylist",
@@ -2214,21 +3114,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「ArrayList 动态数组」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 56 颗星：ArrayList 动态数组。实现 evens(List<Integer> nums)，返回其中所有偶数组成的新 List。测试 [1,2,3,4]。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "API 文档不是装饰，是地图。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把输入输出交给标准库。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "创建一个新的 ArrayList<Integer>。",
+        "遍历 nums，判断 n % 2 == 0。",
+        "把满足条件的 n 加到新集合，最后返回。"
+      ],
+      "points": [
+        "ArrayList",
+        "泛型 List<Integer>",
+        "add/get/size",
+        "for-each"
+      ],
+      "related": ""
     },
     {
       "id": "hashmap",
@@ -2254,16 +3166,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「HashMap 键值对」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 57 颗星：HashMap 键值对。实现 count(String[] words)，统计每个单词出现次数并返回 Map。测试 {\"a\",\"b\",\"a\"}。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "不要重写已经存在的轮子。先查标准库。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先查方法签名。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "创建 HashMap<String,Integer>。",
+        "遍历单词，用 getOrDefault(w, 0) 取旧次数。",
+        "put(w, 旧次数 + 1)。"
+      ],
+      "points": [
+        "HashMap",
+        "put/get",
+        "getOrDefault",
+        "entrySet 遍历"
+      ],
+      "related": ""
     },
     {
       "id": "hashset",
@@ -2289,16 +3218,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「HashSet 去重集合」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 58 颗星：HashSet 去重集合。实现 unique(String[] words)，返回去重后的 Set。测试 {\"a\",\"b\",\"a\"}。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "String 不可变，List 可变，Map 按键说话。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "用现成的容器，不手搓。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "HashSet 的 add 会自动忽略重复元素。",
+        "遍历数组，把每个单词 add 进去。",
+        "返回 Set 即可，显示时会用 [a, b] 的形式。"
+      ],
+      "points": [
+        "HashSet",
+        "去重",
+        "add 返回值",
+        "Set 遍历"
+      ],
+      "related": ""
     },
     {
       "id": "collections",
@@ -2324,16 +3270,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Collections 工具类」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 59 颗星：Collections 工具类。实现 desc(List<Integer> nums)：先升序排序，再反转，返回降序列表。测试 [3,9,2]。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "API 文档不是装饰，是地图。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把输入输出交给标准库。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "先调用 Collections.sort(nums) 升序。",
+        "再调用 Collections.reverse(nums) 反转。",
+        "返回同一个 nums 即可。"
+      ],
+      "points": [
+        "Collections.sort",
+        "Collections.reverse",
+        "自然排序",
+        "原地修改"
+      ],
+      "related": ""
     },
     {
       "id": "comparator",
@@ -2359,21 +3322,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Comparator 自定义排序」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 60 颗星：Comparator 自定义排序。实现 byAge(List<Person> ps)，按年龄升序排序并返回。Person 的 toString 返回“name:age”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "不要重写已经存在的轮子。先查标准库。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先查方法签名。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "使用 ps.sort(...)。",
+        "Comparator.comparingInt(p -> p.age) 可以按年龄升序。",
+        "返回 ps，排序是原地修改。"
+      ],
+      "points": [
+        "Comparator.comparingInt",
+        "List.sort",
+        "Lambda",
+        "链式比较器"
+      ],
+      "related": ""
     },
     {
       "id": "datetime",
@@ -2404,16 +3379,38 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「日期时间 API」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "旧图书馆 · 第 8 层 · 第 61 颗星：日期时间 API。实现 addDays(String date, int n)：解析 yyyy-MM-dd，加 n 天，返回 yyyy-MM-dd 字符串。测试 2024-02-28 加 2 天。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "String 不可变，List 可变，Map 按键说话。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "用现成的容器，不手搓。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你从书架上抽出一本没有书名的册子。里面夹着一张旧照片：年轻的零站在同一座图书馆里。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "用 LocalDate.parse(date) 解析日期。",
+        "调用 plusDays(n) 得到新日期。",
+        "toString() 默认就是 yyyy-MM-dd 格式。"
+      ],
+      "points": [
+        "LocalDate.parse",
+        "plusDays",
+        "DateTimeFormatter",
+        "不可变对象"
+      ],
+      "related": ""
     },
     {
       "id": "generics-class",
@@ -2445,25 +3442,37 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第9章 · 泛型与函数式。写出更通用、更简洁的 Java",
+          "text": "【第 9 章 · 泛型之门】门廊里的门都没有形状。你放进去什么类型，它就长成什么形状。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「泛型与函数式」。把里面的程序接上，塔就会亮一层。",
-          "portrait": "companion"
-        },
-        {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「泛型类」。你写，我盯住崩溃的边界。",
+          "speaker": "零",
+          "text": "泛型把类型检查提前到了编译期。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写一个只处理一种类型的版本。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 62 颗星：泛型类。实现泛型类 Box<T>：字段 value，set(T) 保存，get() 返回。测试 Box<String>。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "字段类型写 T，表示“某种类型”。",
+        "set 方法把参数 v 赋给 value。",
+        "get 直接返回 value。"
+      ],
+      "points": [
+        "class Box<T>",
+        "类型参数",
+        "泛型复用",
+        "类型擦除"
+      ],
+      "related": ""
     },
     {
       "id": "generics-method",
@@ -2494,16 +3503,38 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「泛型方法」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "类型门廊 · 第 9 层 · 第 63 颗星：泛型方法。实现 static <T> T first(List<T> list)，返回第一个元素。测试 List<String> 和 List<Integer>。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "通配符不是万能钥匙，它只是把范围说清楚。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "再把类型参数化。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "熵",
+          "text": "零没有告诉你，星图原本就是你的项目。",
+          "portrait": "villain"
         }
-      ]
+      ],
+      "hints": [
+        "方法签名里的 <T> 声明类型参数。",
+        "List<T> 表示元素类型为 T 的列表。",
+        "get(0) 取出第一个元素，直接 return。"
+      ],
+      "points": [
+        "<T> 方法类型参数",
+        "类型推断",
+        "List<T>",
+        "泛型方法复用"
+      ],
+      "related": ""
     },
     {
       "id": "lambda",
@@ -2534,21 +3565,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Lambda 表达式」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "类型门廊 · 第 9 层 · 第 64 颗星：Lambda 表达式。实现 applyOp(Operation op, int a, int b)，调用 op.apply(a,b)。测试传入 (a,b)->a+b 和 (a,b)->a*b。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "函数式接口让行为可以像参数一样传递。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让编译器替我守住边界。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "Operation 只有一个抽象方法 apply。",
+        "applyOp 里调用 op.apply(a, b)。",
+        "Lambda (a,b)->a+b 会自动匹配 Operation。"
+      ],
+      "points": [
+        "(参数) -> 表达式",
+        "函数式接口",
+        "行为参数化",
+        "类型推断"
+      ],
+      "related": ""
     },
     {
       "id": "functional",
@@ -2574,16 +3617,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「函数式接口」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "类型门廊 · 第 9 层 · 第 65 颗星：函数式接口。实现 filter(List<Integer> nums, Predicate<Integer> p)，返回满足条件的元素。测试保留偶数。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "泛型把类型检查提前到了编译期。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写一个只处理一种类型的版本。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "Predicate 的判断方法是 test。",
+        "遍历 nums，test 为 true 就 add 到结果。",
+        "测试会传入 n -> n % 2 == 0。"
+      ],
+      "points": [
+        "@FunctionalInterface",
+        "Predicate.test",
+        "Function.apply",
+        "行为复用"
+      ],
+      "related": ""
     },
     {
       "id": "method-ref",
@@ -2614,16 +3674,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「方法引用」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "类型门廊 · 第 9 层 · 第 66 颗星：方法引用。实现 transform(String s, Function<String,Integer> f)，返回 f.apply(s)。测试传入 String::length。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "通配符不是万能钥匙，它只是把范围说清楚。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "再把类型参数化。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "Function 的抽象方法是 apply。",
+        "直接 return f.apply(s);",
+        "String::length 等价于 s -> s.length()。"
+      ],
+      "points": [
+        ":: 方法引用",
+        "静态方法引用",
+        "实例方法引用",
+        "构造方法引用"
+      ],
+      "related": ""
     },
     {
       "id": "stream",
@@ -2649,16 +3726,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Stream 入门」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "类型门廊 · 第 9 层 · 第 67 颗星：Stream 入门。实现 squares(List<Integer> nums)：保留偶数，平方，收集成 List。测试 [1,2,3,4] 返回 [4, 16]。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "函数式接口让行为可以像参数一样传递。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让编译器替我守住边界。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "先 nums.stream()。",
+        "filter 保留偶数，map 把 n 变成 n*n。",
+        "最后 collect(Collectors.toList())。"
+      ],
+      "points": [
+        "stream()",
+        "filter",
+        "map",
+        "collect(Collectors.toList())"
+      ],
+      "related": ""
     },
     {
       "id": "optional",
@@ -2689,21 +3783,38 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「Optional 空值容器」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "类型门廊 · 第 9 层 · 第 68 颗星：Optional 空值容器。实现 nameOrUnknown(Optional<String> o)：有值返回该值，否则返回“未知”。测试 of(\"Java\") 和 empty()。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "泛型把类型检查提前到了编译期。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写一个只处理一种类型的版本。",
           "portrait": "hero"
         },
         {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
+          "speaker": "旁白",
+          "text": "门廊尽头，零第一次主动说：我以前的泛型实现有 bug。你问是什么，它说：我把所有人都当成了同一种人。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "orElse(默认值) 会在 Optional 为空时返回默认值。",
+        "有值时直接返回内部的值。",
+        "测试会传 Optional.of(\"Java\") 和 Optional.empty()。"
+      ],
+      "points": [
+        "Optional.of / empty",
+        "isPresent",
+        "orElse",
+        "map"
+      ],
+      "related": ""
     },
     {
       "id": "try-catch",
@@ -2724,25 +3835,42 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第10章 · 异常处理。程序出错时，别让整个应用崩掉",
+          "text": "【第 10 章 · 异常暗礁】海面下全是未捕获的异常。它们不叫，只是在你最放松的时候浮上来。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「异常处理」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "异常不是失败，是程序在告诉你哪里不对。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「try-catch」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "接住一次错误，就会有第二次。你救不完的。",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先让异常显形。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 69 颗星：try-catch。用 try-catch 捕获整数除零异常，输出“不能除以0”，程序不要崩溃。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "把 10 / 0 放进 try 块。",
+        "catch (ArithmeticException e) 捕获算术异常。",
+        "在 catch 里输出 不能除以0。"
+      ],
+      "points": [
+        "try / catch",
+        "ArithmeticException",
+        "异常对象",
+        "程序恢复"
+      ],
+      "related": ""
     },
     {
       "id": "finally",
@@ -2762,16 +3890,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「finally」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "异常暗礁 · 第 10 层 · 第 70 颗星：finally。在 try 中输出“try”，在 finally 中输出“finally”，观察执行顺序。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "catch 要具体，finally 要可靠。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把恢复逻辑和清理逻辑分开。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "finally 必须和 try 一起出现。",
+        "try 里输出 try。",
+        "finally 里输出 finally。"
+      ],
+      "points": [
+        "finally 必执行",
+        "return 与 finally",
+        "资源释放",
+        "执行顺序"
+      ],
+      "related": ""
     },
     {
       "id": "throw-custom",
@@ -2802,16 +3947,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「throw 与自定义异常」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "异常暗礁 · 第 10 层 · 第 71 颗星：throw 与自定义异常。实现 safeDivide(int a,int b)：b 为 0 时返回 -1，否则返回 a/b；可自行用异常实现。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "不要用异常控制正常流程。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让 finally 替我们收尾。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "先判断 b == 0，直接返回 -1。",
+        "正常情况返回 a / b。",
+        "如果使用异常，记得在调用处 catch。"
+      ],
+      "points": [
+        "throw",
+        "throws",
+        "extends Exception",
+        "受检异常"
+      ],
+      "related": ""
     },
     {
       "id": "try-resources",
@@ -2831,21 +3993,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「try-with-resources」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "异常暗礁 · 第 10 层 · 第 72 颗星：try-with-resources。用 try-with-resources 创建 Scanner 读取 42 并输出，让 Scanner 自动关闭。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "异常不是失败，是程序在告诉你哪里不对。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先让异常显形。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "资源声明写在 try 后面的圆括号里。",
+        "Scanner sc = new Scanner(\"42\")。",
+        "在 try 块里输出 sc.nextInt()。"
+      ],
+      "points": [
+        "try (资源)",
+        "AutoCloseable",
+        "自动 close",
+        "资源泄漏"
+      ],
+      "related": ""
     },
     {
       "id": "exception-practice",
@@ -2865,16 +4039,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「综合：异常处理实战」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "异常暗礁 · 第 10 层 · 第 73 颗星：综合：异常处理实战。分别捕获 ArrayIndexOutOfBoundsException 和 NumberFormatException，输出对应的提示。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "catch 要具体，finally 要可靠。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把恢复逻辑和清理逻辑分开。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "暗礁暂时退去。零承认：它最怕的不是异常，是没人处理的异常。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "创建长度为 2 的数组，访问下标 3。",
+        "catch (ArrayIndexOutOfBoundsException e)。",
+        "在 catch 里输出 数组越界。"
+      ],
+      "points": [
+        "多个 catch",
+        "具体到宽泛",
+        "异常信息",
+        "不要吞异常"
+      ],
+      "related": ""
     },
     {
       "id": "thread",
@@ -2895,25 +4091,38 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第11章 · 并发、IO 与拓展。让程序同时做事、读写文件、连接世界",
+          "text": "【第 11 章 · 并行潮汐】潮汐同时从四个方向涌来。每一条线程都在说话，但没有一条愿意等另一条。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「并发、IO 与拓展」。把里面的程序接上，塔就会亮一层。",
-          "portrait": "companion"
-        },
-        {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「线程基础」。你写，我盯住崩溃的边界。",
+          "speaker": "零",
+          "text": "并发不是更快，是同时发生的混乱。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先让每条线程只做一件事。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 74 颗星：线程基础。创建线程输出 child，主线程 join 后输出 main。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "new Thread(() -> { ... }) 可以传入 Runnable。",
+        "调用 t.start() 启动，t.join() 等待它结束。",
+        "最后在主线程输出 main。"
+      ],
+      "points": [
+        "Thread",
+        "Runnable",
+        "start 与 run",
+        "join",
+        "并发不确定性"
+      ],
+      "related": ""
     },
     {
       "id": "sync",
@@ -2933,16 +4142,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「线程同步」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "线程潮汐 · 第 11 层 · 第 75 颗星：线程同步。用 synchronized 方法让两个线程各加 1000 次，输出 count=2000。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "共享状态要么加锁，要么别共享。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把共享数据收窄。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "两个线程都操作同一个 Counter 对象。",
+        "在 inc 方法前加 synchronized。",
+        "start 两个线程后 join，最后输出 count=2000。"
+      ],
+      "points": [
+        "竞态条件",
+        "synchronized 方法",
+        "临界区",
+        "锁对象"
+      ],
+      "related": ""
     },
     {
       "id": "regex",
@@ -2973,21 +4199,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「正则表达式」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "线程潮汐 · 第 11 层 · 第 76 颗星：正则表达式。实现 findAll(String text, String regex)，返回所有匹配到的子串 List。测试 a12b345 和 \\\\d+ 返回 [12, 345]。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "IO 会阻塞，线程会被调度，顺序不是免费的。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让输出可读，再谈性能。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "先 Pattern.compile(regex)，再 matcher(text)。",
+        "用 while (m.find()) 循环查找。",
+        "每次 find 成功后用 m.group() 取内容。"
+      ],
+      "points": [
+        "Pattern.compile",
+        "Matcher.find",
+        "group",
+        "量词 + 与 *"
+      ],
+      "related": ""
     },
     {
       "id": "jdbc-reading",
@@ -3007,21 +4245,44 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「拓展阅读：JDBC 数据库地图」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "线程潮汐 · 第 11 层 · 第 77 颗星：拓展阅读：JDBC 数据库地图。阅读本关，理解 Connection、PreparedStatement、ResultSet 和 SQL 注入防护。完成后点击“我读完了”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "并发不是更快，是同时发生的混乱。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先让每条线程只做一件事。",
           "portrait": "hero"
         },
         {
-          "speaker": "阿灯",
-          "text": "这一枚不是代码碎片，是一张地图。读完它，我们才能穿过数据库区。",
+          "speaker": "零",
+          "text": "如果门后是空白，你还会写下去吗？",
           "portrait": "companion"
+        },
+        {
+          "speaker": "旁白",
+          "text": "潮汐退去，留下一行没有被覆盖的输出。零说：你看，秩序是可以被写出来的。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "记住 JDBC 的五步流程。",
+        "SQL 用 ? 占位，再用 setXxx 填值。",
+        "资源要用 try-with-resources 关闭。"
+      ],
+      "points": [
+        "Connection",
+        "PreparedStatement",
+        "ResultSet",
+        "SQL 注入",
+        "事务"
+      ],
+      "related": ""
     },
     {
       "id": "student-manager",
@@ -3048,25 +4309,42 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第12章 · 综合项目。把学过的知识组装成真正能用的小程序",
+          "text": "【第 12 章 · 最后的拼图】所有碎片都悬在核心周围。它们不再缺代码，只缺一个把它们串起来的人。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「综合项目」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "项目不是知识点的集合，是取舍。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「项目：学生成绩管理」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "拼好了又怎样？它仍然只是一个会被删除的项目。",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写最短的完整路径。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "第 78 颗星：项目：学生成绩管理。实现 report(Student[] ss)：返回“平均:80.0 最高:小明”。测试学生：小明90、小红80、小刚70。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "遍历数组，累加 score。",
+        "用 top 记录当前最高分学生。",
+        "平均分要转成 double，否则会截断。"
+      ],
+      "points": [
+        "数据类",
+        "对象数组",
+        "求平均",
+        "找最大值"
+      ],
+      "related": ""
     },
     {
       "id": "guess-number",
@@ -3086,16 +4364,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「项目：猜数字游戏」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星图核心 · 第 12 层 · 第 79 颗星：项目：猜数字游戏。目标数固定为 42，读取输入直到猜中；大于 42 输出“大了”，小于输出“小了”，等于输出“猜对了”。测试输入 50 30 42。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "先让主流程跑通，再补边界。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把输入、处理、输出分开。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "用 while (true) 不断读取。",
+        "三个分支：大于、小于、等于。",
+        "猜中后输出“猜对了”并 break。"
+      ],
+      "points": [
+        "while 循环",
+        "Scanner",
+        "if-else",
+        "提前结束"
+      ],
+      "related": ""
     },
     {
       "id": "word-frequency",
@@ -3121,21 +4416,33 @@
       ],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「项目：词频统计」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星图核心 · 第 12 层 · 第 80 颗星：项目：词频统计。实现 topWord(String[] words)，返回出现次数最多的词，格式“词:次数”。测试 {\"a\",\"b\",\"a\"}。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "可读性不是奢侈品，是维护成本。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让下一关的我能读懂这一关。",
           "portrait": "hero"
-        },
-        {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
         }
-      ]
+      ],
+      "hints": [
+        "先统计每个词的次数。",
+        "再遍历 entrySet 找最大值。",
+        "返回 best + \":\" + max。"
+      ],
+      "points": [
+        "HashMap 计数",
+        "getOrDefault",
+        "entrySet",
+        "找最大值"
+      ],
+      "related": ""
     },
     {
       "id": "bank-system",
@@ -3155,16 +4462,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「项目：银行账户系统」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星图核心 · 第 12 层 · 第 81 颗星：项目：银行账户系统。实现 Bank：open、deposit、transfer、balance。main 中 A 存 100、B 存 50、A 转 30 给 B，输出“70 80”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "项目不是知识点的集合，是取舍。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "我先写最短的完整路径。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "open 创建 Account 并加入 accounts。",
+        "find 按 name.equals 查找。",
+        "transfer 先校验余额，再从 from 扣、给 to 加。"
+      ],
+      "points": [
+        "Account 封装",
+        "ArrayList 管理",
+        "转账校验",
+        "按名称查找"
+      ],
+      "related": ""
     },
     {
       "id": "todo-list",
@@ -3184,16 +4508,33 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「项目：待办清单」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星图核心 · 第 12 层 · 第 82 颗星：项目：待办清单。实现 TodoList：add、done、render；main 添加“学习Java”“写项目”，完成第一条，输出两行带 [x]/[ ] 的清单。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "先让主流程跑通，再补边界。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "把输入、处理、输出分开。",
           "portrait": "hero"
         }
-      ]
+      ],
+      "hints": [
+        "add 创建 Task 并加入 tasks。",
+        "done 把对应下标的 task.done 设为 true。",
+        "render 用 StringBuilder，前三元表达式选择 [x] 或 [ ]。"
+      ],
+      "points": [
+        "对象集合",
+        "状态字段",
+        "字符串拼接",
+        "渲染"
+      ],
+      "related": ""
     },
     {
       "id": "mini-library",
@@ -3213,16 +4554,38 @@
       "calls": [],
       "lines": [
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「项目：迷你图书管理系统」。你写，我盯住崩溃的边界。",
+          "speaker": "旁白",
+          "text": "星图核心 · 第 12 层 · 第 83 颗星：项目：迷你图书管理系统。实现 Library 的 add、borrow、giveBack、availableCount；main 输出借书结果和可借数量。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "零",
+          "text": "可读性不是奢侈品，是维护成本。",
           "portrait": "companion"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "让下一关的我能读懂这一关。",
           "portrait": "hero"
+        },
+        {
+          "speaker": "旁白",
+          "text": "核心第一次完整亮起。零看着它，像看着一张很久以前的家谱。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "add 把书加入 books。",
+        "borrow 先 find，再判断是否已借出。",
+        "availableCount 统计 borrowed 为 false 的书。"
+      ],
+      "points": [
+        "状态管理",
+        "集合遍历",
+        "业务方法",
+        "字符串结果"
+      ],
+      "related": ""
     },
     {
       "id": "multi-catch",
@@ -3243,30 +4606,47 @@
       "lines": [
         {
           "speaker": "旁白",
-          "text": "第13章 · 现代 Java 语法。文本块、switch 表达式、multi-catch、sealed 与模式匹配",
+          "text": "【第 13 章 · 新语法之门】最后一层没有星，只有一扇门。门上写着一行很新的 Java 语法，像某种未来的方言。",
           "portrait": "narrator"
         },
         {
-          "speaker": "阿灯",
-          "text": "记忆塔的这一层是「现代 Java 语法」。把里面的程序接上，塔就会亮一层。",
+          "speaker": "零",
+          "text": "语言会变，问题不会。",
           "portrait": "companion"
         },
         {
-          "speaker": "阿灯",
-          "text": "下一枚碎片是「multi-catch 多异常捕获」。你写，我盯住崩溃的边界。",
-          "portrait": "companion"
+          "speaker": "熵",
+          "text": "门后面没有星图。只有你们不敢承认的空白。",
+          "portrait": "villain"
         },
         {
           "speaker": "你",
-          "text": "把题目给我。",
+          "text": "那就把旧知识带过去。",
           "portrait": "hero"
         },
         {
-          "speaker": "铁砧",
-          "text": "别只顾着跑通。问问自己：这段代码为什么这样写？",
-          "portrait": "companion2"
+          "speaker": "旁白",
+          "text": "第 84 颗星：multi-catch 多异常捕获。用 multi-catch 同时捕获 ArithmeticException 和 ArrayIndexOutOfBoundsException，触发除零并输出“算错了”。",
+          "portrait": "narrator"
+        },
+        {
+          "speaker": "旁白",
+          "text": "你推开门。门后没有怪物，只有一台亮着的终端，和一行等待输入的提示符。",
+          "portrait": "narrator"
         }
-      ]
+      ],
+      "hints": [
+        "try 里写 int x = 10 / 0; 触发算术异常。",
+        "catch 的括号里用 | 连接两个异常类型。",
+        "两种异常共用一个变量 e，catch 块输出 算错了。"
+      ],
+      "points": [
+        "catch (A | B e)",
+        "异常变量隐式 final",
+        "类型不能有继承关系",
+        "统一处理"
+      ],
+      "related": ""
     }
   ]
 }
