@@ -517,10 +517,10 @@ function renderHome() {
     </article>
     <article class="card mode-card java8">
       <span class="pill green">Java 8 主线剧情</span>
-      <h3>星火协议：单线、唯一好结局</h3>
+      <h3>语法星图：单线、唯一好结局</h3>
       <p>从 Hello, World! 开始，按教程顺序走完 84 关 Java 8 内容。没有分支、没有坏结局，失败只会让你重试。</p>
-      <div class="stat">${P.java8} / 84 枚记忆碎片 · ${P.java8Done ? '星核已重启' : '等待修复'}</div>
-      <div class="btn-row"><button class="btn" data-go="java8">${P.java8Done ? '查看结局' : '进入星火协议'} →</button></div>
+      <div class="stat">${P.java8} / 84 枚语法碎片 · ${P.java8Done ? '星图已点亮' : '等待点亮'}</div>
+      <div class="btn-row"><button class="btn" data-go="java8">${P.java8Done ? '查看结局' : '进入语法星图'} →</button></div>
     </article>
     <article class="card mode-card">
       <span class="pill orange">经典题单</span>
@@ -559,7 +559,7 @@ function renderHome() {
     <div class="game-box">
       <div class="game-row"><div class="ico">★</div><div class="grow"><b>冒险等级 Lv.${1 + Math.floor(P.xp / 100)}</b><span>${P.xp} XP · 完成关卡获得 XP</span></div><span class="pill gold">${P.xp} XP</span></div>
       <div class="game-row"><div class="ico">✓</div><div class="grow"><b>完成进度</b><span>${done} / ${lessons.length} 个教程关卡</span></div><span class="pill green">${lessons.length ? Math.round(done / lessons.length * 100) : 0}%</span></div>
-      <div class="game-row"><div class="ico">◈</div><div class="grow"><b>Java 8 主线</b><span>${P.java8} / 84 枚记忆碎片</span></div><span class="pill blue">${P.java8Done ? '完成' : '进行中'}</span></div>
+      <div class="game-row"><div class="ico">◈</div><div class="grow"><b>Java 8 主线</b><span>${P.java8} / 84 枚语法碎片</span></div><span class="pill blue">${P.java8Done ? '完成' : '进行中'}</span></div>
     </div>
     <div class="btn-row mt"><button class="btn ghost small" id="reset-progress">清空本地进度</button><span class="small dim">只清除当前浏览器的进度和代码，不会影响课程文件。</span></div>
   </div>`;
@@ -1139,14 +1139,14 @@ function showStoryTree(story) {
 /* ---------------- Java 8 mainline ---------------- */
 function renderJava8() {
   const data = state.data.java8;
-  setStatus('Java 8 主线 · 星火协议', false);
+  setStatus('Java 8 主线 · 语法星图', false);
   const idx = Math.max(0, Math.min(data.stages.length, P.java8));
   if (idx >= data.stages.length) { renderJava8Ending(); return; }
   const stage = data.stages[idx];
   app.innerHTML = `<div class="crumb"><a href="#" data-go="home">← 返回首页</a> · Java 8 主线 · ${idx} / ${data.stages.length}</div>
-    <div class="split"><h1 style="margin:0">星火协议</h1><span class="pill green">单线 · 唯一好结局</span></div>
-    <div class="small dim mt-s">第 ${stage.number} 关 · ${esc(stage.chapter)}</div>
-    <div class="story-shell mt"><div id="j8-main"></div><aside class="story-side card"><div class="small dim">记忆碎片</div><div class="hero-stat"><strong>${idx} / ${data.stages.length}</strong><span>已修复</span></div><div class="small muted mt">${esc(stage.title)}</div><div class="btn-row mt"><button class="btn ghost small" id="j8-home">回首页</button></div></aside></div>`;
+    <div class="split"><h1 style="margin:0">语法星图</h1><span class="pill green">单线 · 唯一好结局</span></div>
+    <div class="small dim mt-s">第 ${stage.number} / ${data.stages.length} 颗星 · 第 ${stage.chapterNo} / ${new Set(data.stages.map(s => s.chapterNo)).size} 章 · ${esc(stage.chapter)}</div>
+    <div class="story-shell mt"><div id="j8-main"></div><aside class="story-side card"><div class="small dim">语法碎片</div><div class="hero-stat"><strong>${idx} / ${data.stages.length}</strong><span>已归位</span></div><div class="small muted mt">${esc(stage.title)}</div><div class="btn-row mt"><button class="btn ghost small" id="j8-home">回首页</button></div></aside></div>`;
   document.getElementById('j8-home').onclick = () => navigate('home');
   if (idx === 0 && !P.java8Prologue) {
     const main = document.getElementById('j8-main');
@@ -1169,10 +1169,25 @@ function renderJava8Task(stage) {
   }
   main.innerHTML = `<div class="card"><div class="split"><span class="pill orange">编程关</span><span class="small dim">${esc(stage.title)}</span></div>
     <div class="block task"><h3>任务</h3>${nl(stage.prompt)}</div>
+    ${(stage.points || []).length ? `<div class="block"><h3>本关知识点</h3><ul class="points">${stage.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+    ${stage.related ? `<div class="block example"><h3>相关知识点</h3><div>${nl(stage.related)}</div></div>` : ''}
+    ${(stage.hints || []).length ? `<div class="block" id="j8-hint-block"><h3>提示（点一次显示一条）</h3><div id="j8-hints"></div><button class="btn ghost small mt-s" id="j8-hint-btn">显示一条提示</button></div>` : ''}
     <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>Main.java · 不计时</span></div><textarea class="editor" id="j8-code">${esc(P.code['java8:' + stage.id] || stage.starter || '')}</textarea></div>
     <div class="btn-row mt-s"><button class="btn" id="j8-run">▶ 运行并修复</button><button class="btn ghost" id="j8-reset">重置</button></div><div id="j8-result"></div></div>`;
   loadEditor(document.getElementById('j8-code'), P.code['java8:' + stage.id] || stage.starter || '', 'java8:' + stage.id);
   document.getElementById('j8-reset').onclick = () => { if (activeCM) activeCM.setValue(stage.starter || ''); };
+  let hintIndex = 0;
+  const hintBtn = document.getElementById('j8-hint-btn');
+  if (hintBtn) {
+    hintBtn.onclick = () => {
+      if (hintIndex >= stage.hints.length) return;
+      const row = document.createElement('div');
+      row.className = 'small muted mt-s';
+      row.textContent = '· ' + stage.hints[hintIndex++];
+      document.getElementById('j8-hints').appendChild(row);
+      if (hintIndex >= stage.hints.length) hintBtn.disabled = true;
+    };
+  }
   const run = document.getElementById('j8-run');
   run.onclick = async () => {
     run.disabled = true; run.textContent = '运行中…';
@@ -1192,7 +1207,7 @@ function java8Pass() {
   addXP(10);
   save();
   if (P.java8 >= data.stages.length) { P.java8Done = true; save(); renderJava8Ending(); return; }
-  toast('记忆碎片已修复 · 星核亮度提升');
+  toast('语法碎片已修复 · 星图亮度提升');
   renderJava8();
 }
 function renderJava8Ending() {
