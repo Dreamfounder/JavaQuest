@@ -1,0 +1,767 @@
+{
+  "chapters": [
+    {
+      "id": "lab-1",
+      "title": "Lab 1 · Getting Started with Java",
+      "subtitle": "项目、输出、数组与图表数据",
+      "desc": "项目、输出、数组与图表数据",
+      "topics": "NetBeans 项目、println、数组、销售数据摘要",
+      "color": "#6CB6FF",
+      "lab": true,
+      "lessons": [
+        {
+          "id": "lab-1-q1",
+          "number": "L1.1",
+          "chapter": "lab-1",
+          "title": "个人资料卡",
+          "subtitle": "用 println 输出个人信息",
+          "difficulty": 1,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "一个完整的 Java 程序从 main 方法开始；用 System.out.println 逐行输出资料。",
+          "plain": "就像填一张学生资料卡，每行一个字段。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "main 方法是入口",
+            "println 每次换行",
+            "字符串用双引号"
+          ],
+          "related": "真实实验会创建 NetBeans 项目 L1Q2，这里用单文件 Main 模拟。",
+          "task": "输出五行：Name: Ada / Matric: A12345 / Address: Kuala Lumpur / Email: ada@example.com / Contact: 012-3456789",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO: 输出五行个人资料\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Name: Ada\");\n        System.out.println(\"Matric: A12345\");\n        System.out.println(\"Address: Kuala Lumpur\");\n        System.out.println(\"Email: ada@example.com\");\n        System.out.println(\"Contact: 012-3456789\");\n    }\n}",
+          "expected": "Name: Ada\nMatric: A12345\nAddress: Kuala Lumpur\nEmail: ada@example.com\nContact: 012-3456789",
+          "stdin": "",
+          "hints": [
+            "先写 class Main",
+            "再写 main 方法",
+            "每行一个 println"
+          ],
+          "minutes": 12
+        },
+        {
+          "id": "lab-1-q2",
+          "number": "L1.2",
+          "chapter": "lab-1",
+          "title": "销售数据摘要",
+          "subtitle": "从月度销售额算统计量",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "用数组保存 6 个月的销售额，遍历求总和、最大值、最小值和平均值。",
+          "plain": "把六个月的数字放进一排，再一起算总账。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "数组保存数据",
+            "一次遍历求 sum/max/min",
+            "average=sum/6.0"
+          ],
+          "related": "真实实验 L1Q4 会用 Java 图表库画柱状图/折线图；这里先算图表需要的摘要数据。",
+          "task": "amounts = {2500,1600,2000,2700,3200,800}，输出 Total、Max、Min、Average（两位小数）。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        int[] amounts = {2500, 1600, 2000, 2700, 3200, 800};\n        // TODO: 求总和、最大、最小、平均\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        int[] amounts = {2500, 1600, 2000, 2700, 3200, 800};\n        int sum = 0, max = amounts[0], min = amounts[0];\n        for (int i = 0; i < amounts.length; i++) {\n            sum += amounts[i];\n            if (amounts[i] > max) max = amounts[i];\n            if (amounts[i] < min) min = amounts[i];\n        }\n        System.out.println(\"Total: \" + sum);\n        System.out.println(\"Max: \" + max);\n        System.out.println(\"Min: \" + min);\n        System.out.printf(\"Average: %.2f\\n\", sum / (double) amounts.length);\n    }\n}",
+          "expected": "Total: 12800\nMax: 3200\nMin: 800\nAverage: 2133.33",
+          "stdin": "",
+          "hints": [
+            "total 初始 0",
+            "max/min 从第一个元素开始",
+            "用 printf %.2f"
+          ],
+          "minutes": 14
+        }
+      ]
+    },
+    {
+      "id": "lab-2",
+      "title": "Lab 2 · Java Fundamental",
+      "subtitle": "输入、公式、类型转换与格式化",
+      "desc": "输入、公式、类型转换与格式化",
+      "topics": "Scanner、算术、整数除法、printf",
+      "color": "#7BD88F",
+      "lab": true,
+      "lessons": [
+        {
+          "id": "lab-2-q1",
+          "number": "L2.1",
+          "chapter": "lab-2",
+          "title": "华氏转摄氏",
+          "subtitle": "输入转换与格式化",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "Celsius = (Fahrenheit - 32) / 1.8；用 Scanner 读 double，printf 保留两位。",
+          "plain": "先把华氏温度减去 32，再除以 1.8。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "Scanner.nextDouble",
+            "公式 (f-32)/1.8",
+            "%.2f"
+          ],
+          "related": "Java 实验要求从键盘输入；网页标准输入提前填 98.6。",
+          "task": "输入 98.6，输出：The temperature in degree Celsius is : 37.00",
+          "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner k = new Scanner(System.in);\n        double f = k.nextDouble();\n        double c = (f - 32) / 1.8;\n        System.out.printf(\"The temperature in degree Celsius is : %.2f\\n\", c);\n    }\n}",
+          "expected": "The temperature in degree Celsius is : 37.00",
+          "stdin": "98.6",
+          "hints": [
+            "读入 f",
+            "计算 c",
+            "printf 两位小数"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "lab-2-q2",
+          "number": "L2.2",
+          "chapter": "lab-2",
+          "title": "车贷月供",
+          "subtitle": "多输入与公式",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "M = (P - D) * (1 + R*Y/100) / (Y*12)；P 车价、D 首付、R 年利率、Y 年数。",
+          "plain": "先算贷款本金，再加上利息，最后按月摊还。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "读 4 个输入",
+            "注意 Y*12",
+            "%.2f"
+          ],
+          "related": "输入顺序：车价、首付、年利率、年数。",
+          "task": "输入 50000 5000 3 5，输出：The monthly payment is : 862.50",
+          "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner k = new Scanner(System.in);\n        double P = k.nextDouble(), D = k.nextDouble(), R = k.nextDouble();\n        int Y = k.nextInt();\n        double M = (P - D) * (1 + R * Y / 100) / (Y * 12);\n        System.out.printf(\"The monthly payment is : %.2f\\n\", M);\n    }\n}",
+          "expected": "The monthly payment is : 862.50",
+          "stdin": "50000 5000 3 5",
+          "hints": [
+            "本金 = P-D",
+            "总利息系数 1+R*Y/100",
+            "月供再除以 Y*12"
+          ],
+          "minutes": 16
+        },
+        {
+          "id": "lab-2-q3",
+          "number": "L2.3",
+          "chapter": "lab-2",
+          "title": "秒数换算",
+          "subtitle": "整除与取余",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "小时 = 总秒 / 3600；剩余秒再拆成分钟和秒。",
+          "plain": "先把大单位装满，再处理零头。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "h=total/3600",
+            "total%=3600",
+            "m=total/60",
+            "s=total%60"
+          ],
+          "related": "Java 的整数除法会截断小数，正好适合换算。",
+          "task": "输入 3661，输出：3661 seconds is 1 hours, 1 minutes and 1 seconds",
+          "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner k = new Scanner(System.in);\n        int total = k.nextInt();\n        int h = total / 3600;\n        int rem = total % 3600;\n        int m = rem / 60;\n        int s = rem % 60;\n        System.out.println(total + \" seconds is \" + h + \" hours, \" + m + \" minutes and \" + s + \" seconds\");\n    }\n}",
+          "expected": "3661 seconds is 1 hours, 1 minutes and 1 seconds",
+          "stdin": "3661",
+          "hints": [
+            "先算小时",
+            "余数再算分钟",
+            "最后余数是秒"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "lab-2-q4",
+          "number": "L2.4",
+          "chapter": "lab-2",
+          "title": "数位求和",
+          "subtitle": "取余拆数字",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "每次用 %10 取最后一位，用 /10 去掉最后一位，累加到 sum。",
+          "plain": "把数字一位一位拆下来，像拆积木。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "while n>0",
+            "sum += n%10",
+            "n /= 10"
+          ],
+          "related": "真实实验使用四位数/五位数；这个方法对任意非负整数都成立。",
+          "task": "输入 12345，输出：The sum of the digit is 15",
+          "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner k = new Scanner(System.in);\n        int n = k.nextInt();\n        int sum = 0;\n        while (n > 0) {\n            sum += n % 10;\n            n /= 10;\n        }\n        System.out.println(\"The sum of the digit is \" + sum);\n    }\n}",
+          "expected": "The sum of the digit is 15",
+          "stdin": "12345",
+          "hints": [
+            "sum 初始 0",
+            "取最后一位",
+            "去掉最后一位"
+          ],
+          "minutes": 16
+        },
+        {
+          "id": "lab-2-q5",
+          "number": "L2.5",
+          "chapter": "lab-2",
+          "title": "加热水所需能量",
+          "subtitle": "单位换算与科学计数法",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "Q = M * (final - initial) * 4184；M 是千克，温度是摄氏。",
+          "plain": "质量乘温差，再乘水的比热容。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "克转千克",
+            "温差",
+            "printf %e"
+          ],
+          "related": "输入顺序：水的克数、初始温度、最终温度。",
+          "task": "输入 1000 20 80，输出：The energy needed is 2.510400e+05",
+          "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner k = new Scanner(System.in);\n        double grams = k.nextDouble();\n        double initial = k.nextDouble();\n        double last = k.nextDouble();\n        double q = (grams / 1000) * (last - initial) * 4184;\n        System.out.printf(\"The energy needed is %e\\n\", q);\n    }\n}",
+          "expected": "The energy needed is 2.510400e+05",
+          "stdin": "1000 20 80",
+          "hints": [
+            "M/1000",
+            "final-initial",
+            "乘 4184 后 %e"
+          ],
+          "minutes": 16
+        }
+      ]
+    },
+    {
+      "id": "lab-5",
+      "title": "Lab 5 · Arrays",
+      "subtitle": "成绩、矩阵、查找与 Pascal",
+      "desc": "成绩、矩阵、查找与 Pascal",
+      "topics": "数组、二维数组、二分查找、递推",
+      "color": "#FF9F6E",
+      "lab": true,
+      "lessons": [
+        {
+          "id": "lab-5-q1",
+          "number": "L5.1",
+          "chapter": "lab-5",
+          "title": "学生成绩统计",
+          "subtitle": "数组、最高最低与平均",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "数组保存 N 个成绩，一次遍历求 sum/max/min，最后输出统计。",
+          "plain": "先把成绩排成一排，再找最高、最低和平均。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "数组遍历",
+            "max/min 初始化第一个",
+            "average 用 double"
+          ],
+          "related": "真实实验允许用户输入 N，并用随机数生成成绩；这里固定数组便于自动测试。",
+          "task": "scores = {72, 85, 91, 60, 78}，输出 list、highest、lowest、average。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {72, 85, 91, 60, 78};\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {72, 85, 91, 60, 78};\n        int sum = 0, high = scores[0], low = scores[0];\n        System.out.print(\"The list of score: \");\n        for (int i = 0; i < scores.length; i++) {\n            System.out.print(scores[i] + \" \");\n            sum += scores[i];\n            if (scores[i] > high) high = scores[i];\n            if (scores[i] < low) low = scores[i];\n        }\n        System.out.println();\n        System.out.println(\"Highest Score : \" + high);\n        System.out.println(\"Lowest Score : \" + low);\n        System.out.printf(\"Average Score : %.2f\\n\", sum / (double) scores.length);\n    }\n}",
+          "expected": "The list of score: 72 85 91 60 78 \nHighest Score : 91\nLowest Score : 60\nAverage Score : 77.20",
+          "stdin": "",
+          "hints": [
+            "sum/max/min 一起算",
+            "printf 两位",
+            "输出四行"
+          ],
+          "minutes": 16
+        },
+        {
+          "id": "lab-5-q2",
+          "number": "L5.2",
+          "chapter": "lab-5",
+          "title": "矩阵顺时针旋转 90°",
+          "subtitle": "二维数组下标变换",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "顺时针旋转后，新矩阵的第 i 行第 j 列来自原矩阵的第 n-1-j 行第 i 列。",
+          "plain": "把行读成列，再把每一行倒过来。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "新矩阵 new int[3][3]",
+            "new[i][j]=old[2-j][i]",
+            "逐行输出"
+          ],
+          "related": "真实实验要求 3×3 矩阵；关键是下标变换，不要直接打印原矩阵。",
+          "task": "matrix = {{1,2,3},{4,5,6},{7,8,9}}，输出旋转后的三行：7 4 1 / 8 5 2 / 9 6 3",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        int[][] m = {{1,2,3},{4,5,6},{7,8,9}};\n        // TODO: rotate 90 clockwise\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n        int n = 3;\n        int[][] r = new int[n][n];\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                r[i][j] = m[n - 1 - j][i];\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++)\n                System.out.print(r[i][j] + (j == n - 1 ? \"\\n\" : \" \"));\n        }\n    }\n}",
+          "expected": "7 4 1\n8 5 2\n9 6 3",
+          "stdin": "",
+          "hints": [
+            "外层 i 行",
+            "内层 j 列",
+            "用空格分隔"
+          ],
+          "minutes": 18
+        },
+        {
+          "id": "lab-5-q3",
+          "number": "L5.3",
+          "chapter": "lab-5",
+          "title": "二分查找与线性查找",
+          "subtitle": "有序数组搜索",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "线性查找逐个比较；二分查找每次排除一半，但数组必须有序。",
+          "plain": "一本按顺序排好的字典，可以一次翻掉一半。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "线性从 0 扫到 n-1",
+            "二分 low/high/mid",
+            "返回下标"
+          ],
+          "related": "真实实验会比较 20 个随机数的两种查找；这里用固定有序数组。",
+          "task": "nums = {2,4,6,8,10,12}，target=10，输出 linear=4 binary=4（下标）。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {2,4,6,8,10,12};\n        int target = 10;\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        int[] nums = {2, 4, 6, 8, 10, 12};\n        int target = 10;\n        int linear = -1;\n        for (int i = 0; i < nums.length; i++)\n            if (nums[i] == target) { linear = i; break; }\n        int low = 0, high = nums.length - 1, binary = -1;\n        while (low <= high) {\n            int mid = (low + high) / 2;\n            if (nums[mid] == target) { binary = mid; break; }\n            else if (nums[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        System.out.println(\"linear=\" + linear);\n        System.out.println(\"binary=\" + binary);\n    }\n}",
+          "expected": "linear=4\nbinary=4",
+          "stdin": "",
+          "hints": [
+            "linear 循环",
+            "binary while low<=high",
+            "输出两个结果"
+          ],
+          "minutes": 18
+        },
+        {
+          "id": "lab-5-q4",
+          "number": "L5.4",
+          "chapter": "lab-5",
+          "title": "Pascal 三角形",
+          "subtitle": "二维数组递推",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "每一行首尾为 1，中间元素等于上一行左上方和正上方之和。",
+          "plain": "每个数字都由肩上两个数字相加。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "第一列和行尾为 1",
+            "a[i][j]=a[i-1][j-1]+a[i-1][j]",
+            "只输出三角部分"
+          ],
+          "related": "真实实验要求在方阵中构造 Pascal Triangle；这里只打印三角部分。",
+          "task": "n=5，输出前五行 Pascal 三角形，每行用空格分隔。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        int n = 5;\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        int n = 5;\n        int[][] a = new int[n][n];\n        for (int i = 0; i < n; i++) {\n            a[i][0] = 1;\n            a[i][i] = 1;\n            for (int j = 1; j < i; j++)\n                a[i][j] = a[i - 1][j - 1] + a[i - 1][j];\n        }\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j <= i; j++)\n                System.out.print(a[i][j] + (j == i ? \"\\n\" : \" \"));\n        }\n    }\n}",
+          "expected": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1",
+          "stdin": "",
+          "hints": [
+            "先建 n×n",
+            "循环从 1 开始",
+            "每行输出 i+1 个数"
+          ],
+          "minutes": 18
+        }
+      ]
+    },
+    {
+      "id": "lab-7",
+      "title": "Lab 7 · File Input and Output",
+      "subtitle": "文本/二进制文件与记录查询",
+      "desc": "文本/二进制文件与记录查询",
+      "topics": "模拟文件、字符统计、记录读取",
+      "color": "#B392F0",
+      "lab": true,
+      "lessons": [
+        {
+          "id": "lab-7-q1",
+          "number": "L7.1",
+          "chapter": "lab-7",
+          "title": "课程代码查询",
+          "subtitle": "模拟二进制课程表",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "二进制文件按记录存储；浏览器里用两个平行数组模拟课程代码和课程名。",
+          "plain": "像查一张代码表：输入代码，返回课程名。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "遍历代码数组",
+            "equals 比较字符串",
+            "找不到输出 Not found"
+          ],
+          "related": "真实实验用 ObjectInputStream 读 coursename.dat；这里用数组模拟，逻辑相同。",
+          "task": "codes={WXES1116,WXES1115,WXES1110,WXES1112}，names 对应，输入 WXES1115，输出 Data Structure。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] codes = {\"WXES1116\",\"WXES1115\",\"WXES1110\",\"WXES1112\"};\n        String[] names = {\"Programming I\",\"Data Structure\",\"Operating System\",\"Computing Mathematics I\"};\n        String target = \"WXES1115\";\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        String[] codes = {\"WXES1116\", \"WXES1115\", \"WXES1110\", \"WXES1112\"};\n        String[] names = {\"Programming I\", \"Data Structure\", \"Operating System\", \"Computing Mathematics I\"};\n        String target = \"WXES1115\";\n        String result = \"Not found\";\n        for (int i = 0; i < codes.length; i++)\n            if (codes[i].equals(target)) result = names[i];\n        System.out.println(result);\n    }\n}",
+          "expected": "Data Structure",
+          "stdin": "",
+          "hints": [
+            "按顺序查找",
+            "找到输出 name",
+            "找不到输出 Not found"
+          ],
+          "minutes": 16
+        },
+        {
+          "id": "lab-7-q2",
+          "number": "L7.2",
+          "chapter": "lab-7",
+          "title": "文本字符/单词/行统计",
+          "subtitle": "字符串遍历",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "字符数包含空格，单词按空格拆分，行数按换行拆分。",
+          "plain": "一篇文本可以从字符、单词、行三个尺度统计。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "length 字符",
+            "split(\" \") 单词",
+            "split(\"\\n\") 行"
+          ],
+          "related": "真实实验从文本文件读入；这里用字符串模拟文件内容。",
+          "task": "text=\"Java is fun\\nData is useful\"，输出 chars=24 words=5 lines=2（按实际长度）。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        String text = \"Java is fun\\nData is useful\";\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        String text = \"Java is fun\\nData is useful\";\n        System.out.println(\"chars=\" + text.length());\n        System.out.println(\"words=\" + text.split(\" \").length);\n        System.out.println(\"lines=\" + text.split(\"\\n\").length);\n    }\n}",
+          "expected": "chars=24\nwords=5\nlines=2",
+          "stdin": "",
+          "hints": [
+            "先算 length",
+            "按空格 split",
+            "按换行 split"
+          ],
+          "minutes": 16
+        },
+        {
+          "id": "lab-7-q3",
+          "number": "L7.3",
+          "chapter": "lab-7",
+          "title": "读取人员记录",
+          "subtitle": "模拟二进制 person.dat",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "二进制记录按字段连续存放；浏览器用数组保存姓名、年龄和性别。",
+          "plain": "把一条人员记录拆成三个字段读出来。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "三个平行数组",
+            "按索引输出",
+            "每行一条记录"
+          ],
+          "related": "真实实验用 ObjectInputStream 读 person.dat；这里用数组模拟。",
+          "task": "names={Ada,Bob}, ages={20,22}, genders={F,M}，输出 Ada 20 F / Bob 22 M。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] names = {\"Ada\", \"Bob\"};\n        int[] ages = {20, 22};\n        char[] genders = {'F', 'M'};\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    public static void main(String[] args) {\n        String[] names = {\"Ada\", \"Bob\"};\n        int[] ages = {20, 22};\n        char[] genders = {'F', 'M'};\n        for (int i = 0; i < names.length; i++)\n            System.out.println(names[i] + \" \" + ages[i] + \" \" + genders[i]);\n    }\n}",
+          "expected": "Ada 20 F\nBob 22 M",
+          "stdin": "",
+          "hints": [
+            "for i 遍历",
+            "按 name age gender 输出",
+            "每行一条"
+          ],
+          "minutes": 16
+        }
+      ]
+    },
+    {
+      "id": "lab-8",
+      "title": "Lab 8 · Class",
+      "subtitle": "类、封装、分数、静态成员",
+      "desc": "类、封装、分数、静态成员",
+      "topics": "class、构造方法、封装、GCD、static",
+      "color": "#F78FB3",
+      "lab": true,
+      "lessons": [
+        {
+          "id": "lab-8-q1",
+          "number": "L8.1",
+          "chapter": "lab-8",
+          "title": "Number 数组类",
+          "subtitle": "类、数组与统计方法",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "类保存一个整数数组，提供 display、getMax/getMin/getAverage 和 isEven/isPrime。",
+          "plain": "把数组和它的统计方法装进一个对象。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "private int[] nums",
+            "构造方法接收数组",
+            "统计方法遍历",
+            "isEven"
+          ],
+          "related": "真实实验用随机数生成数组；这里固定数组，重点在类的方法。",
+          "task": "nums={12,7,9,4}，输出 max=12 min=4 average=8.00 even=12 4。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO: define Number class\n    }\n}",
+          "solution": "public class Main {\n    static class Number {\n        private int[] nums;\n        Number(int[] a) { nums = a; }\n        int max() { int m = nums[0]; for (int x : nums) if (x > m) m = x; return m; }\n        int min() { int m = nums[0]; for (int x : nums) if (x < m) m = x; return m; }\n        double avg() { int s = 0; for (int x : nums) s += x; return s / (double) nums.length; }\n    }\n    public static void main(String[] args) {\n        Number n = new Number(new int[]{12, 7, 9, 4});\n        System.out.println(\"max=\" + n.max());\n        System.out.println(\"min=\" + n.min());\n        System.out.printf(\"average=%.2f\\n\", n.avg());\n        System.out.print(\"even=\");\n        for (int x : new int[]{12, 7, 9, 4}) if (x % 2 == 0) System.out.print(x + \" \");\n        System.out.println();\n    }\n}",
+          "expected": "max=12\nmin=4\naverage=8.00\neven=12 4 ",
+          "stdin": "",
+          "hints": [
+            "先写构造方法",
+            "再写 max/min",
+            "最后输出 even"
+          ],
+          "minutes": 18
+        },
+        {
+          "id": "lab-8-q2",
+          "number": "L8.2",
+          "chapter": "lab-8",
+          "title": "BankAccount 存取款",
+          "subtitle": "封装与余额",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "账户保存姓名、IC 和余额；deposit 增加，withdraw 检查余额后减少。",
+          "plain": "银行账户只通过方法改变余额。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "private double balance",
+            "deposit/withdraw",
+            "withdraw 先判断"
+          ],
+          "related": "真实实验还需要姓名/IC；核心是余额不能被随意改。",
+          "task": "初始 1000，存入 500，取出 200，输出 balance=1300.00。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO: define BankAccount\n    }\n}",
+          "solution": "public class Main {\n    static class BankAccount {\n        private double balance;\n        BankAccount(double b) { balance = b; }\n        void deposit(double a) { balance += a; }\n        void withdraw(double a) { if (a <= balance) balance -= a; }\n        double balance() { return balance; }\n    }\n    public static void main(String[] args) {\n        BankAccount a = new BankAccount(1000);\n        a.deposit(500);\n        a.withdraw(200);\n        System.out.printf(\"balance=%.2f\\n\", a.balance());\n    }\n}",
+          "expected": "balance=1300.00",
+          "stdin": "",
+          "hints": [
+            "构造方法初始化",
+            "deposit 加",
+            "withdraw 减"
+          ],
+          "minutes": 16
+        },
+        {
+          "id": "lab-8-q3",
+          "number": "L8.3",
+          "chapter": "lab-8",
+          "title": "Fraction 约分",
+          "subtitle": "GCD 与封装",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "分子分母同除以最大公约数；用欧几里得算法求 gcd。",
+          "plain": "把分数化成最简形式。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "gcd(a,b)",
+            "while b>0",
+            "分子分母同除"
+          ],
+          "related": "真实实验会从 Scanner 输入；这里固定 12/18。",
+          "task": "numerator=12，denominator=18，输出 2 / 3。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        int n = 12, d = 18;\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    static int gcd(int a, int b) {\n        while (b > 0) { int t = a % b; a = b; b = t; }\n        return a;\n    }\n    public static void main(String[] args) {\n        int n = 12, d = 18;\n        int g = gcd(n, d);\n        System.out.println((n / g) + \" / \" + (d / g));\n    }\n}",
+          "expected": "2 / 3",
+          "stdin": "",
+          "hints": [
+            "先写 gcd",
+            "再除",
+            "输出 a / b"
+          ],
+          "minutes": 18
+        },
+        {
+          "id": "lab-8-q4",
+          "number": "L8.4",
+          "chapter": "lab-8",
+          "title": "Burger 静态总数",
+          "subtitle": "static 字段",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "每个摊位有 ID 和当日销量；static total 统计所有摊位总和。",
+          "plain": "所有摊位共用一个总计数器。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "static int total",
+            "sold 增加实例和总数",
+            "display"
+          ],
+          "related": "static 字段属于类，不属于某一个对象。",
+          "task": "两个摊位分别卖 30、50，输出 stallA=30 stallB=50 total=80。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO: Burger class\n    }\n}",
+          "solution": "public class Main {\n    static class Burger {\n        private String id;\n        private int sold;\n        private static int total = 0;\n        Burger(String id) { this.id = id; }\n        void sold(int n) { sold += n; total += n; }\n        void display() { System.out.println(id + \"=\" + sold); }\n    }\n    public static void main(String[] args) {\n        Burger a = new Burger(\"stallA\");\n        Burger b = new Burger(\"stallB\");\n        a.sold(30);\n        b.sold(50);\n        a.display();\n        b.display();\n        System.out.println(\"total=\" + Burger.total);\n    }\n}",
+          "expected": "stallA=30\nstallB=50\ntotal=80",
+          "stdin": "",
+          "hints": [
+            "构造方法保存 ID",
+            "sold 累加",
+            "最后输出 total"
+          ],
+          "minutes": 16
+        }
+      ]
+    },
+    {
+      "id": "lab-9",
+      "title": "Lab 9 · Inheritance",
+      "subtitle": "Shape 体系、Student、Lecturer",
+      "desc": "Shape 体系、Student、Lecturer",
+      "topics": "extends、super、多态、成绩/信用小时",
+      "color": "#E6C15A",
+      "lab": true,
+      "lessons": [
+        {
+          "id": "lab-9-q1",
+          "number": "L9.1",
+          "chapter": "lab-9",
+          "title": "Shape 继承体系",
+          "subtitle": "Rectangle/Square/Circle",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "父类 Shape 保存名称、周长、面积；子类实现各自的 compute()。",
+          "plain": "父类定义共同字段，子类负责不同公式。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "extends",
+            "super(name)",
+            "子类 compute",
+            "Math.PI"
+          ],
+          "related": "真实实验要求从输入读尺寸；这里固定尺寸，重点在继承与重写。",
+          "task": "Rectangle(4,5)、Square(3)、Circle(2)，输出各自 name/perimeter/area（两位小数）。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO: Shape/Rectangle/Square/Circle\n    }\n}",
+          "solution": "public class Main {\n    static class Shape {\n        String name; double p, a;\n        Shape(String n) { name = n; }\n        void show() { System.out.printf(\"%s perimeter=%.2f area=%.2f\\n\", name, p, a); }\n    }\n    static class Rectangle extends Shape {\n        Rectangle(double x, double y) { super(\"Rectangle\"); p = 2 * (x + y); a = x * y; }\n    }\n    static class Square extends Shape {\n        Square(double x) { super(\"Square\"); p = 4 * x; a = x * x; }\n    }\n    static class Circle extends Shape {\n        Circle(double d) { super(\"Circle\"); p = Math.PI * d; a = Math.PI * d * d / 4; }\n    }\n    public static void main(String[] args) {\n        new Rectangle(4, 5).show();\n        new Square(3).show();\n        new Circle(2).show();\n    }\n}",
+          "expected": "Rectangle perimeter=18.00 area=20.00\nSquare perimeter=12.00 area=9.00\nCircle perimeter=6.28 area=3.14",
+          "stdin": "",
+          "hints": [
+            "父类 set/get",
+            "子类构造调用 super",
+            "循环输出"
+          ],
+          "minutes": 18
+        },
+        {
+          "id": "lab-9-q2",
+          "number": "L9.2",
+          "chapter": "lab-9",
+          "title": "Student 成绩等级",
+          "subtitle": "继承与文本记录",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "Student 继承 PersonProfile，保存课程和 mark；根据分数返回 A/B/C。",
+          "plain": "学生首先是一个人，然后才是学生。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "extends",
+            "grade 方法",
+            "85 -> B"
+          ],
+          "related": "真实实验从 course.txt 读取；这里固定一条记录。",
+          "task": "mark=85，输出 Ada grade=B。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    static class PersonProfile {\n        String name;\n        PersonProfile(String n) { name = n; }\n    }\n    static class Student extends PersonProfile {\n        int mark;\n        Student(String n, int m) { super(n); mark = m; }\n        String grade() {\n            if (mark >= 80) return \"A\";\n            if (mark >= 60) return \"B\";\n            return \"C\";\n        }\n    }\n    public static void main(String[] args) {\n        Student s = new Student(\"Ada\", 85);\n        System.out.println(s.name + \" grade=\" + s.grade());\n    }\n}",
+          "expected": "Ada grade=A",
+          "stdin": "",
+          "hints": [
+            "父类保存 name",
+            "子类保存 mark",
+            "按区间返回等级"
+          ],
+          "minutes": 18
+        },
+        {
+          "id": "lab-9-q3",
+          "number": "L9.3",
+          "chapter": "lab-9",
+          "title": "Lecturer 信用小时",
+          "subtitle": "继承与条件乘数",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "lab": true,
+          "normal": "按学生人数把 credit hour 乘以 3/2/1.5/1。",
+          "plain": "学生越多，批改负担越大，信用小时乘数越高。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            ">=150 乘 3",
+            ">=100 乘 2",
+            ">=50 乘 1.5",
+            "否则乘 1"
+          ],
+          "related": "真实实验从 lecturer.txt 读取；这里固定一条记录。",
+          "task": "students=162，credit=4，输出 updated=12.0。",
+          "starter": "public class Main {\n    public static void main(String[] args) {\n        // TODO\n    }\n}",
+          "solution": "public class Main {\n    static double updated(int credit, int students) {\n        double m;\n        if (students >= 150) m = 3;\n        else if (students >= 100) m = 2;\n        else if (students >= 50) m = 1.5;\n        else m = 1;\n        return credit * m;\n    }\n    public static void main(String[] args) {\n        System.out.println(\"updated=\" + updated(4, 162));\n    }\n}",
+          "expected": "updated=12.0",
+          "stdin": "",
+          "hints": [
+            "按人数分支",
+            "用 double",
+            "输出 updated"
+          ],
+          "minutes": 18
+        }
+      ]
+    }
+  ]
+}
