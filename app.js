@@ -716,7 +716,7 @@ function renderLabs() {
     <span class="pill cyan">${done} / ${all} 已完成</span>
   </div>
   <div class="card" style="padding:14px 16px;border-color:#4a3b68;background:#1b1628">
-    <div class="split"><span class="pill purple">实验说明</span><span class="small muted">Lab 2/5/7/8/9 用固定随机种子、内存模拟文件和单文件类在浏览器运行；Lab 1 需要 NetBeans，保留为参考。</span></div>
+    <div class="split"><span class="pill purple">实验说明</span><span class="small muted">运行区是浏览器适配版（固定随机种子、内存模拟文件、单文件类）；每题另外提供“老师原版答案”文件。Lab 1 需要 NetBeans，保留为参考。</span></div>
   </div>
   <div id="lab-sections"></div>`;
   const wrap = document.getElementById('lab-sections');
@@ -780,7 +780,8 @@ function renderLesson() {
         <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>Main.java</span></div>
           <textarea class="editor" id="code" spellcheck="false">${esc(P.code[l.id] || l.starter || '')}</textarea>
         </div>
-        <div class="btn-row mt-s"><button class="btn" id="run">▶ 运行并测试</button><button class="btn ghost" id="reset">重置代码</button>${l.solution ? '<button class="btn ghost" id="answer-btn">看答案</button>' : ''}</div>
+        <div class="btn-row mt-s"><button class="btn" id="run">▶ 运行并测试</button><button class="btn ghost" id="reset">重置代码</button>${l.solution ? `<button class="btn ghost" id="answer-btn">${l.lab ? '查看浏览器适配答案' : '看答案'}</button>` : ''}${l.lab && l.answerDoc ? `<a class="btn ghost" href="${esc(l.answerDoc)}" target="_blank" rel="noopener">老师原版答案</a>` : ''}</div>
+        ${l.lab ? '<div class="small dim mt-s">运行区是浏览器适配版；标准答案以“老师原版答案”文件为准。</div>' : ''}
         <div id="result"></div><div id="answer"></div>`}
         <div class="btn-row mt">
           ${prev ? `<button class="btn ghost small" data-lesson="${prev.id}">← 上一关</button>` : ''}
