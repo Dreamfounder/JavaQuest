@@ -541,7 +541,7 @@ function renderHome() {
     <article class="card mode-card">
       <span class="pill purple">WIX1002 Lab</span>
       <h3>Lab 1 / 2 / 5 / 7 / 8 / 9</h3>
-      <p>实验课题目：输出与数组、输入公式、二维数组与查找、文件、类与继承。每题按老师题目说明，并提供原版标准答案。</p>
+      <p>实验课题目：Lab 2/5/7/8/9 可在浏览器运行；Lab 1 项目/jar 作为参考。每题按老师题目说明，并提供标准答案。</p>
       <div class="stat">${labDone} / ${labLessons.length} 已完成 · 6 个 Lab</div>
       <div class="btn-row"><button class="btn purple" data-go="labs">打开 Lab →</button></div>
     </article>
@@ -712,11 +712,11 @@ function renderLabs() {
   const done = labs.reduce((n, c) => n + c.lessons.filter(l => P.completed.includes(l.id)).length, 0);
   app.innerHTML = `
   <div class="section-head">
-    <div><h2>WIX1002 Lab</h2><p>按 Lab 分区的实验题：数组、文件、类和继承。每题都有清晰任务、知识点、提示和老师原版标准答案。</p></div>
+    <div><h2>WIX1002 Lab</h2><p>按 Lab 分区的实验题：Lab 2/5/7/8/9 可在浏览器运行，Lab 1 的 NetBeans/jar 作为参考。每题都有清晰任务、知识点、提示和标准答案。</p></div>
     <span class="pill cyan">${done} / ${all} 已完成</span>
   </div>
   <div class="card" style="padding:14px 16px;border-color:#4a3b68;background:#1b1628">
-    <div class="split"><span class="pill purple">实验说明</span><span class="small muted">这些题涉及文件、随机数、图形界面或多个类，请在 NetBeans 完成；网页提供任务、提示和标准答案文件，不自动判分。</span></div>
+    <div class="split"><span class="pill purple">实验说明</span><span class="small muted">Lab 2/5/7/8/9 用固定随机种子、内存模拟文件和单文件类在浏览器运行；Lab 1 需要 NetBeans，保留为参考。</span></div>
   </div>
   <div id="lab-sections"></div>`;
   const wrap = document.getElementById('lab-sections');
