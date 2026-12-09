@@ -541,7 +541,7 @@ function renderHome() {
     <article class="card mode-card">
       <span class="pill purple">WIX1002 Lab</span>
       <h3>Lab 1 / 2 / 5 / 7 / 8 / 9</h3>
-      <p>实验课题目：输出与数组、输入公式、二维数组与查找、文件模拟、类与继承。浏览器用固定数据模拟文件和随机数。</p>
+      <p>实验课题目：输出与数组、输入公式、二维数组与查找、文件、类与继承。每题按老师题目说明，并提供原版标准答案。</p>
       <div class="stat">${labDone} / ${labLessons.length} 已完成 · 6 个 Lab</div>
       <div class="btn-row"><button class="btn purple" data-go="labs">打开 Lab →</button></div>
     </article>
@@ -712,11 +712,11 @@ function renderLabs() {
   const done = labs.reduce((n, c) => n + c.lessons.filter(l => P.completed.includes(l.id)).length, 0);
   app.innerHTML = `
   <div class="section-head">
-    <div><h2>WIX1002 Lab</h2><p>按 Lab 分区的实验题：数组、文件、类和继承。每题都有提示、知识点与自动测试。</p></div>
+    <div><h2>WIX1002 Lab</h2><p>按 Lab 分区的实验题：数组、文件、类和继承。每题都有清晰任务、知识点、提示和老师原版标准答案。</p></div>
     <span class="pill cyan">${done} / ${all} 已完成</span>
   </div>
   <div class="card" style="padding:14px 16px;border-color:#4a3b68;background:#1b1628">
-    <div class="split"><span class="pill purple">实验说明</span><span class="small muted">文件 I/O 和随机数题在浏览器里用固定数据/数组模拟；真实实验中的文件流写法和随机生成方式放在每题“相关知识点”里。</span></div>
+    <div class="split"><span class="pill purple">实验说明</span><span class="small muted">这些题涉及文件、随机数、图形界面或多个类，请在 NetBeans 完成；网页提供任务、提示和标准答案文件，不自动判分。</span></div>
   </div>
   <div id="lab-sections"></div>`;
   const wrap = document.getElementById('lab-sections');
@@ -775,7 +775,8 @@ function renderLesson() {
         ${(l.hints || []).length ? `<div class="block"><h3>提示（点一次显示一条）</h3><div id="hints"></div><button class="btn ghost small mt-s" id="hint-btn">显示一条提示</button></div>` : ''}
       </div>
       <div class="lesson-side">
-        ${l.reading ? `<div class="card"><span class="pill cyan">阅读关</span><p class="muted">这一关是拓展阅读，不运行代码。读完后点击完成。</p><button class="btn" id="read-done">我读完了</button></div>` : `
+        ${l.reading ? `<div class="card"><span class="pill cyan">阅读关</span><p class="muted">这一关是拓展阅读，不运行代码。读完后点击完成。</p><button class="btn" id="read-done">我读完了</button></div>` : l.manual ? `
+        <div class="card"><span class="pill cyan">实验参考题</span><p class="muted">这题涉及文件、随机数、图形界面或多个类，浏览器不自动判分。先在 NetBeans 里按题目要求完成，再对照标准答案。</p>${l.solution ? '<button class="btn" id="answer-btn">查看标准答案</button>' : ''}${l.answerDoc ? `<a class="btn ghost" style="margin-left:8px" href="${esc(l.answerDoc)}" target="_blank" rel="noopener">打开标准答案文件</a>` : ''}<div class="btn-row mt-s"><button class="btn ghost small" id="manual-done">标记为已完成</button></div><div id="answer" class="mt"></div></div>` : `
         <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>Main.java</span></div>
           <textarea class="editor" id="code" spellcheck="false">${esc(P.code[l.id] || l.starter || '')}</textarea>
         </div>
@@ -793,6 +794,24 @@ function renderLesson() {
   bindExtension(l);
   if (l.reading) {
     document.getElementById('read-done').onclick = () => { complete(l.id); toast('已读完'); navigate('challenge'); };
+    return;
+  }
+  if (l.manual) {
+    let hi = 0;
+    const hb = document.getElementById('hint-btn');
+    if (hb) hb.onclick = () => {
+      if (hi >= (l.hints || []).length) return;
+      const row = document.createElement('div'); row.className = 'small muted mt-s';
+      row.textContent = '· ' + (l.hints || [])[hi++];
+      document.getElementById('hints').appendChild(row);
+      if (hi >= (l.hints || []).length) hb.disabled = true;
+    };
+    const ab = document.getElementById('answer-btn');
+    if (ab) ab.onclick = () => {
+      document.getElementById('answer').innerHTML = `<div class="block example"><h3>标准答案（来自实验答案文件）</h3><pre>${esc(l.solution)}</pre></div>`;
+    };
+    const md = document.getElementById('manual-done');
+    if (md) md.onclick = () => { complete(l.id); toast('已标记完成'); };
     return;
   }
   const ta = document.getElementById('code');
